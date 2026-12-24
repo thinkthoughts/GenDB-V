@@ -72,7 +72,7 @@ Through `gendb import`:
 
 ## Demonstrated weaknesses
 
-Each was executed here. All of them need an altered crate folder or write access to local files. None arose in the unmodified published path.
+Each was executed here. F-1 to F-7 need an altered crate folder or write access to local files; the unmodified published path showed none of them. F-8 concerns the meaning of SQL, and F-9 the documentation.
 
 | Id | Weakness | Evidence | Upstream disclosure |
 |---|---|---|---|
@@ -101,7 +101,7 @@ These were reasoned from source and remain untested.
 
 ## Exploratory check (unregistered)
 
-All fixed files of the 131 published crates were compared with the baseline sources. Every fixed file matched, apart from the entry of 52 storage crates. Those differ from `storage_entry.rs` or `storage_entry_derived.rs` in comments alone. Files generated per crate were counted and left unchecked. Three other per-storage file kinds have no fixed source to compare with: `storage.rs`, `sources.rs` with `derivation.rs`, and `binder.rs` with `gendb_source.rs`.
+All fixed files of the 131 published crates were compared with the baseline sources. Every fixed file matched, apart from the entry of 20 storage crates, which differs from `storage_entry.rs` in comments alone. Files generated per crate were counted and left unchecked. Three other per-storage file kinds have no fixed source to compare with: `storage.rs`, `sources.rs` with `derivation.rs`, and `binder.rs` with `gendb_source.rs`.
 
 ## Resources
 
