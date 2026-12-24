@@ -1,0 +1,14 @@
+{
+ "forward/default": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/nestloop": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/hash": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/merge": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/sorted_groups": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/analyzed": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/default": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/nestloop": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/hash": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/merge": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/sorted_groups": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/analyzed": "Aggregate\n  Output: count(*) FILTER (WHERE (b <> 0))\n  ->  Seq Scan on public.d\n        Output: a, b"
+}

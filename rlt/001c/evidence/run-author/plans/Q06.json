@@ -1,0 +1,14 @@
+{
+ "forward/default": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "forward/nestloop": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "forward/hash": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "forward/merge": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "forward/sorted_groups": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "forward/analyzed": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/default": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/nestloop": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/hash": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/merge": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/sorted_groups": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b",
+ "reversed/analyzed": "Result\n  Output: d.a\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.s\n  ->  Seq Scan on public.d\n        Output: d.a, d.b"
+}

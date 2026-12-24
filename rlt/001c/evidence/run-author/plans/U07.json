@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "forward/nestloop": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "forward/hash": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "forward/merge": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "forward/sorted_groups": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "forward/analyzed": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/default": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/nestloop": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/hash": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/merge": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/sorted_groups": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)",
+ "reversed/analyzed": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a IS DISTINCT FROM dn.b)"
+}

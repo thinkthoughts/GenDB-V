@@ -1,0 +1,20 @@
+{
+  "kind": "gendb-sql-eval",
+  "status": "refused",
+  "translate": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-U01/ast.json",
+    "dialect": "postgres",
+    "kind": "gendb-sql-translate",
+    "label": null,
+    "query_file": null,
+    "refusal": {
+      "detail": "Filter is outside the fragment",
+      "path": "query/select/n",
+      "reason": "unsupported_syntax",
+      "sql": "COUNT(*) FILTER(WHERE b <> 0)"
+    },
+    "schema": "/tmp/rlt-1c-5k_x_bep/schema.sql",
+    "sql": "/tmp/rlt-1c-5k_x_bep/U01.sql",
+    "status": "refused"
+  }
+}

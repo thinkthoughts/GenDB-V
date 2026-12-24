@@ -1,0 +1,14 @@
+{
+ "forward/default": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "forward/nestloop": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "forward/hash": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "forward/merge": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "forward/sorted_groups": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "forward/analyzed": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/default": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/nestloop": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/hash": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/merge": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/sorted_groups": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z",
+ "reversed/analyzed": "Aggregate\n  Output: count(*), count(x), sum(x), min(y), avg(z)\n  ->  Seq Scan on public.e\n        Output: x, y, z"
+}

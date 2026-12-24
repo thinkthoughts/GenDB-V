@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "forward/hash": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "forward/merge": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/default": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/hash": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/merge": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: a\n  Filter: CASE WHEN (d.b <> 0) THEN ((d.a / d.b) > 1) ELSE false END"
+}

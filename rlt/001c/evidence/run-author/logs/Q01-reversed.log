@@ -1,0 +1,41 @@
+{
+  "ast": "/tmp/rlt-1c-5k_x_bep/out-Q01/ast.json",
+  "claim": "verified: rows/error == denote_top(db, query_spec()) for db = fixture rows under the query schema (db_wf and constraints_hold checked by verified code); TCB: pinned Verus/rustc/Z3, semantics definition, frontend meaning mapping, fixture input codec, wire codec, shim, loader",
+  "columns": [
+    {
+      "dscale": null,
+      "name": "a",
+      "nullable": false,
+      "pg_type": "integer"
+    }
+  ],
+  "fixture": "/tmp/rlt-1c-5k_x_bep/reversed.json",
+  "kind": "gendb-sql-run",
+  "library": "/tmp/rlt-1c-5k_x_bep/out-Q01/build/verus/libgendb_sql_query.so",
+  "ordered": false,
+  "row_count": 3,
+  "rows": [
+    [
+      1
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ]
+  ],
+  "rows_per_table": {
+    "big": 2,
+    "bn": 300,
+    "bx": 200,
+    "d": 3,
+    "dn": 6,
+    "e": 0,
+    "o": 4,
+    "r": 5,
+    "s": 4,
+    "tv": 9
+  },
+  "status": "rows"
+}

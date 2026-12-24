@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/nestloop": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/hash": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/merge": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/sorted_groups": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/analyzed": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/default": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/nestloop": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/hash": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/merge": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/sorted_groups": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/analyzed": "Seq Scan on public.tv\n  Output: id, CASE WHEN (p OR q) THEN 't'::text WHEN ((NOT p) AND (NOT q)) THEN 'f'::text ELSE 'u'::text END"
+}

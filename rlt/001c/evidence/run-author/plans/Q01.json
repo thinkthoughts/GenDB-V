@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "forward/hash": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "forward/merge": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/default": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/hash": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/merge": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: d.a\n  Filter: (ALL (d.a > (SubPlan 1).col1))\n  SubPlan 1\n    ->  Materialize\n          Output: e.x\n          ->  Seq Scan on public.e\n                Output: e.x"
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "gendb-sql-eval",
+  "status": "refused",
+  "translate": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-C08/ast.json",
+    "dialect": "postgres",
+    "kind": "gendb-sql-translate",
+    "label": null,
+    "query_file": null,
+    "refusal": {
+      "detail": "SQLSTATE 22012 (division_by_zero): SQLSpec raises it whenever this constant is evaluated, and PostgreSQL evaluates the constant while planning",
+      "path": "OrderedQuery.body/Project.exprs[0]/If.else_e",
+      "reason": "constant_expression_error",
+      "sql": "1 / 0"
+    },
+    "schema": "/tmp/rlt-1c-5k_x_bep/schema.sql",
+    "sql": "/tmp/rlt-1c-5k_x_bep/C08.sql",
+    "status": "refused"
+  }
+}

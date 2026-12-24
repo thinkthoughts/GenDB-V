@@ -1,0 +1,14 @@
+{
+ "forward/default": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/nestloop": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/hash": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/merge": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/sorted_groups": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/analyzed": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/default": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/nestloop": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/hash": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/merge": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/sorted_groups": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/analyzed": "Aggregate\n  Output: sum((a / b))\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)"
+}

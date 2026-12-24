@@ -1,0 +1,14 @@
+{
+ "forward/default": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/nestloop": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/hash": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/merge": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "forward/sorted_groups": "GroupAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Sort\n        Output: b, a\n        Sort Key: d.b\n        ->  Seq Scan on public.d\n              Output: b, a\n              Filter: (d.b <> 0)",
+ "forward/analyzed": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/default": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/nestloop": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/hash": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/merge": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)",
+ "reversed/sorted_groups": "GroupAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Sort\n        Output: b, a\n        Sort Key: d.b\n        ->  Seq Scan on public.d\n              Output: b, a\n              Filter: (d.b <> 0)",
+ "reversed/analyzed": "HashAggregate\n  Output: b, sum((a / b))\n  Group Key: d.b\n  ->  Seq Scan on public.d\n        Output: a, b\n        Filter: (d.b <> 0)"
+}

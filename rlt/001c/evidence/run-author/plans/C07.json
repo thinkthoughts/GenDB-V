@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "forward/nestloop": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "forward/hash": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "forward/merge": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "forward/sorted_groups": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "forward/analyzed": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/default": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/nestloop": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/hash": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/merge": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/sorted_groups": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))",
+ "reversed/analyzed": "Seq Scan on public.dn\n  Output: id, (a / b)\n  Filter: (dn.id = ANY ('{3,4}'::integer[]))"
+}

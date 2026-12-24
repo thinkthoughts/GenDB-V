@@ -1,0 +1,14 @@
+{
+ "forward/default": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "forward/nestloop": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "forward/hash": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "forward/merge": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "forward/sorted_groups": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "forward/analyzed": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/default": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/nestloop": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/hash": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/merge": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/sorted_groups": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870",
+ "reversed/analyzed": "ERROR:  22012: division by zero\nLOCATION:  int4div, int.c:870"
+}

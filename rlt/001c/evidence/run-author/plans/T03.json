@@ -1,0 +1,14 @@
+{
+ "forward/default": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "forward/nestloop": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "forward/hash": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "forward/merge": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "forward/sorted_groups": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "forward/analyzed": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/default": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/nestloop": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/hash": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/merge": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/sorted_groups": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)",
+ "reversed/analyzed": "Limit\n  Output: ((a / b))\n  ->  Seq Scan on public.d\n        Output: (a / b)"
+}

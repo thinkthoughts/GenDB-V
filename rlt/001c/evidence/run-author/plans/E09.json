@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "forward/nestloop": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "forward/hash": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "forward/merge": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "forward/sorted_groups": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "forward/analyzed": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/default": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/nestloop": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/hash": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/merge": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/sorted_groups": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))",
+ "reversed/analyzed": "Seq Scan on public.big\n  Output: i\n  Filter: ((big.i < 100) AND ((big.i + 1) > 0))"
+}

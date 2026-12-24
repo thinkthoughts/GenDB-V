@@ -1,0 +1,14 @@
+{
+ "forward/default": "Result\n  Output: a\n  One-Time Filter: false",
+ "forward/nestloop": "Result\n  Output: a\n  One-Time Filter: false",
+ "forward/hash": "Result\n  Output: a\n  One-Time Filter: false",
+ "forward/merge": "Result\n  Output: a\n  One-Time Filter: false",
+ "forward/sorted_groups": "Result\n  Output: a\n  One-Time Filter: false",
+ "forward/analyzed": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/default": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/nestloop": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/hash": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/merge": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/sorted_groups": "Result\n  Output: a\n  One-Time Filter: false",
+ "reversed/analyzed": "Result\n  Output: a\n  One-Time Filter: false"
+}

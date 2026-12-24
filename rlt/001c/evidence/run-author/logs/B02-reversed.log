@@ -1,0 +1,206 @@
+{
+  "ast": "/tmp/rlt-1c-5k_x_bep/out-B02/ast.json",
+  "claim": "verified: rows/error == denote_top(db, query_spec()) for db = fixture rows under the query schema (db_wf and constraints_hold checked by verified code); TCB: pinned Verus/rustc/Z3, semantics definition, frontend meaning mapping, fixture input codec, wire codec, shim, loader",
+  "columns": [
+    {
+      "dscale": null,
+      "name": "g",
+      "nullable": false,
+      "pg_type": "integer"
+    },
+    {
+      "dscale": null,
+      "name": "n",
+      "nullable": false,
+      "pg_type": "bigint"
+    },
+    {
+      "dscale": null,
+      "name": "nx",
+      "nullable": false,
+      "pg_type": "bigint"
+    },
+    {
+      "dscale": 4,
+      "name": "sx",
+      "nullable": true,
+      "pg_type": "numeric"
+    },
+    {
+      "dscale": 1000,
+      "name": "ax",
+      "nullable": true,
+      "pg_type": "numeric"
+    },
+    {
+      "dscale": 3,
+      "name": "lo",
+      "nullable": true,
+      "pg_type": "numeric"
+    },
+    {
+      "dscale": 3,
+      "name": "hi",
+      "nullable": true,
+      "pg_type": "numeric"
+    },
+    {
+      "dscale": null,
+      "name": "di",
+      "nullable": false,
+      "pg_type": "bigint"
+    },
+    {
+      "dscale": null,
+      "name": "si",
+      "nullable": true,
+      "pg_type": "bigint"
+    },
+    {
+      "dscale": 1000,
+      "name": "ai",
+      "nullable": true,
+      "pg_type": "numeric"
+    }
+  ],
+  "fixture": "/tmp/rlt-1c-5k_x_bep/reversed.json",
+  "kind": "gendb-sql-run",
+  "library": "/tmp/rlt-1c-5k_x_bep/out-B02/build/verus/libgendb_sql_query.so",
+  "ordered": false,
+  "row_count": 10,
+  "rows": [
+    [
+      0,
+      33,
+      31,
+      "-4819068.7896",
+      "-155453.831922580645",
+      "-30688.942",
+      "57321.146",
+      11,
+      -1,
+      "-0.25000000000000000000"
+    ],
+    [
+      6,
+      28,
+      25,
+      "8483111.2769",
+      "339324.451076000000",
+      "-56364.879",
+      "18672.434",
+      10,
+      8,
+      "0.33333333333333333333"
+    ],
+    [
+      1,
+      19,
+      17,
+      "-5001561.3849",
+      "-294209.493229411765",
+      "-59598.024",
+      "4130.694",
+      10,
+      6,
+      "0.94117647058823529412"
+    ],
+    [
+      5,
+      33,
+      33,
+      "-1676467.9692",
+      "-50802.059672727273",
+      "-27012.173",
+      "26828.044",
+      13,
+      0,
+      "0.78125000000000000000"
+    ],
+    [
+      4,
+      30,
+      28,
+      "-10402201.0584",
+      "-371507.180657142857",
+      "-68573.463",
+      "3777.481",
+      11,
+      -4,
+      "0.00000000000000000000"
+    ],
+    [
+      3,
+      35,
+      32,
+      "-9332829.3550",
+      "-291650.917343750000",
+      "-9855.822",
+      "31012.034",
+      12,
+      2,
+      "-0.11111111111111111111"
+    ],
+    [
+      7,
+      38,
+      34,
+      "-1526221.8700",
+      "-44888.878529411765",
+      "-91465.916",
+      "4141.930",
+      11,
+      -7,
+      "-0.08571428571428571429"
+    ],
+    [
+      9,
+      41,
+      35,
+      "28284568.5991",
+      "808130.531402857143",
+      "-72079.586",
+      "87975.366",
+      11,
+      -2,
+      "-0.73684210526315789474"
+    ],
+    [
+      2,
+      22,
+      19,
+      "-6485105.2268",
+      "-341321.327726315789",
+      "-9253.378",
+      "91500.746",
+      10,
+      1,
+      "-0.55000000000000000000"
+    ],
+    [
+      8,
+      21,
+      19,
+      "2206544.7429",
+      "116133.933836842105",
+      "-78251.540",
+      "15287.114",
+      10,
+      -13,
+      "-0.73684210526315789474"
+    ]
+  ],
+  "rows_per_table": {
+    "big": 2,
+    "bn": 300,
+    "bx": 200,
+    "d": 3,
+    "dn": 6,
+    "e": 0,
+    "o": 4,
+    "r": 5,
+    "s": 4,
+    "tv": 9
+  },
+  "status": "rows"
+}

@@ -1,0 +1,14 @@
+{
+ "forward/default": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "forward/nestloop": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "forward/hash": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "forward/merge": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "forward/sorted_groups": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "forward/analyzed": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/default": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/nestloop": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/hash": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/merge": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/sorted_groups": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b",
+ "reversed/analyzed": "Sort\n  Output: id, b\n  Sort Key: dn.b DESC, dn.id\n  ->  Seq Scan on public.dn\n        Output: id, b"
+}

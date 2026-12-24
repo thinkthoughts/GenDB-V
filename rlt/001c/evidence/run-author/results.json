@@ -1,0 +1,4992 @@
+{
+ "id": "RLT-GDB-001C",
+ "head": "0f86764047ff307792bba7d7119b73e7a02a3b49",
+ "controls_sha256": "6eaf31d24527c5422139ae1d0e6d75f0fae61a424f32a0594e6e6758c53704cb",
+ "runner_sha256": "e8a3f50c8660fb6b07ecb5f99cf1743daf0152e837ef199456ba333f68c63b3a",
+ "gendb_sha256": "4d004d988ea229b33c0b037a3e1632753ffc4889203e0569ab06a4a7c43af137",
+ "postgres": "postgres (PostgreSQL) 18.7",
+ "started_utc": "2026-12-24T07:37:33Z",
+ "elapsed_s": 1896,
+ "counts": {
+  "PASS": 90,
+  "FAIL": 1
+ },
+ "classes": {
+  "CORRESPONDS": 51,
+  "UNSPECIFIED_DIVERGENCE": 16,
+  "RESTRICTION": 9,
+  "PLAN_DEPENDENT": 2,
+  "SHARED_DEVIATION": 1,
+  "SPEC_DEFECT_CANDIDATE": 2
+ },
+ "results": [
+  {
+   "id": "I01",
+   "result": "PASS",
+   "observed": "upstream files and 001A evidence equal the sealed commit"
+  },
+  {
+   "id": "K01",
+   "result": "PASS",
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "observed": "One duplicate row removed from the SQLSpec side"
+  },
+  {
+   "id": "K02",
+   "result": "PASS",
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "observed": "NULL replaced by 0"
+  },
+  {
+   "id": "K03",
+   "result": "PASS",
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "observed": "Different SQLSTATE"
+  },
+  {
+   "id": "K04",
+   "result": "PASS",
+   "classification": "CORRESPONDS",
+   "observed": "Equal value, different scale"
+  },
+  {
+   "id": "K05",
+   "result": "PASS",
+   "classification": "PLAN_DEPENDENT",
+   "observed": "PostgreSQL runs disagree"
+  },
+  {
+   "id": "K06",
+   "result": "PASS",
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "observed": "Wrong order in an ordered result"
+  },
+  {
+   "id": "K07",
+   "result": "PASS",
+   "classification": "POSTGRES_DEVIATION",
+   "observed": "SQLSpec keeps the documented answer that PostgreSQL misses"
+  },
+  {
+   "id": "I02",
+   "result": "PASS",
+   "observed": "postgres (PostgreSQL) 18.7"
+  },
+  {
+   "id": "I03",
+   "result": "PASS",
+   "observed": "SQLSpec library: 832 verified",
+   "wall_s": 68.7
+  },
+  {
+   "id": "L01",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM tv WHERE p AND q",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.3,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L02",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM tv WHERE p OR q",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      7
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "7"
+      ],
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L03",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM tv WHERE NOT (p AND q)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 53.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      2
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      8
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "8"
+      ],
+      [
+       "6"
+      ],
+      [
+       "5"
+      ],
+      [
+       "4"
+      ],
+      [
+       "2"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L04",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM tv WHERE NOT (p OR q)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.6,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      5
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "5"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L05",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id, CASE WHEN p AND q THEN 't' WHEN NOT (p AND q) THEN 'f' ELSE 'u' END AS m FROM tv",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 49.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1,
+      "t"
+     ],
+     [
+      2,
+      "f"
+     ],
+     [
+      3,
+      "u"
+     ],
+     [
+      4,
+      "f"
+     ],
+     [
+      5,
+      "f"
+     ],
+     [
+      6,
+      "f"
+     ],
+     [
+      7,
+      "u"
+     ],
+     [
+      8,
+      "f"
+     ],
+     [
+      9,
+      "u"
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "9",
+       "u"
+      ],
+      [
+       "8",
+       "f"
+      ],
+      [
+       "7",
+       "u"
+      ],
+      [
+       "6",
+       "f"
+      ],
+      [
+       "5",
+       "f"
+      ],
+      [
+       "4",
+       "f"
+      ],
+      [
+       "3",
+       "u"
+      ],
+      [
+       "2",
+       "f"
+      ],
+      [
+       "1",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L06",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id, CASE WHEN p OR q THEN 't' WHEN NOT (p OR q) THEN 'f' ELSE 'u' END AS m FROM tv",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1,
+      "t"
+     ],
+     [
+      2,
+      "t"
+     ],
+     [
+      3,
+      "t"
+     ],
+     [
+      4,
+      "t"
+     ],
+     [
+      5,
+      "f"
+     ],
+     [
+      6,
+      "u"
+     ],
+     [
+      7,
+      "t"
+     ],
+     [
+      8,
+      "u"
+     ],
+     [
+      9,
+      "u"
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "9",
+       "u"
+      ],
+      [
+       "8",
+       "u"
+      ],
+      [
+       "7",
+       "t"
+      ],
+      [
+       "6",
+       "u"
+      ],
+      [
+       "5",
+       "f"
+      ],
+      [
+       "4",
+       "t"
+      ],
+      [
+       "3",
+       "t"
+      ],
+      [
+       "2",
+       "t"
+      ],
+      [
+       "1",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L07",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM dn WHERE a = a",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ],
+      [
+       "5"
+      ],
+      [
+       "4"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L08",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM dn WHERE a <> 5 OR b IS NULL",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 55.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ],
+      [
+       "5"
+      ],
+      [
+       "4"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L09",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM dn WHERE a IN (5, NULL)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      2
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "2"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "L10",
+   "topic": "AND, OR and NULL",
+   "sql": "SELECT id FROM dn WHERE a NOT IN (5, NULL)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 49.5,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": []
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "E01",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE b <> 0 AND a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 53.0,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E02",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE a / b > 1 AND b <> 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 54.2,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E03",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE b + 0 + 0 + 0 <> 0 AND a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E04",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE b = 0 OR a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 49.1,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E05",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE a / b > 1 OR b = 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 47.7,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E06",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a, CASE WHEN b <> 0 AND a / b > 1 THEN 1 ELSE 0 END AS f FROM d",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 50.3,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "5",
+       "0"
+      ],
+      [
+       "6",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E07",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a, CASE WHEN a / b > 1 AND b <> 0 THEN 1 ELSE 0 END AS f FROM d",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E08",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT id FROM dn WHERE b IS NOT NULL AND b <> 0 AND a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 48.9,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E09",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT i FROM big WHERE i < 100 AND i + 1 > 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 50.9,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22003"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E10",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE NOT (b = 0 OR a / b <= 1)",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 50.4,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E11",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE false AND a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 50.5,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "E12",
+   "topic": "Errors under AND and OR",
+   "sql": "SELECT a FROM d WHERE true OR a / b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 53.2,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "C01",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT a FROM d WHERE CASE WHEN b <> 0 THEN a / b > 1 ELSE false END",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.5,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "boolean_value"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "C02",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT a FROM d WHERE CASE WHEN b <> 0 THEN a / b ELSE 0 END > 1",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 46.0,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "C03",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT a FROM d WHERE a / NULLIF(b, 0) > 1",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 45.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "C04",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT id, COALESCE(a, 100 / b) AS x FROM dn WHERE id <> 3",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 46.5,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6",
+       "0"
+      ],
+      [
+       "5",
+       "1"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "2",
+       "5"
+      ],
+      [
+       "1",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "C05",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT a, a / b AS q FROM d WHERE b <> 0",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 47.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6,
+      3
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "6",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "C06",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT a, CASE WHEN b = 0 THEN a / b ELSE 0 END AS q FROM d",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "C07",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT id, a / b AS q FROM dn WHERE id IN (3, 4)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      3,
+      null
+     ],
+     [
+      4,
+      null
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4",
+       null
+      ],
+      [
+       "3",
+       null
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "C08",
+   "topic": "CASE and guarded arithmetic",
+   "sql": "SELECT CASE WHEN a > 0 THEN a ELSE 1 / 0 END AS x FROM d",
+   "basis": "UNSPECIFIED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.6,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "constant_expression_error"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "G01",
+   "topic": "Aggregates",
+   "sql": "SELECT COUNT(*) AS n, COUNT(x) AS nx, SUM(x) AS s, MIN(y) AS lo, AVG(z) AS m FROM e",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 52.5,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      0,
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "0",
+       "0",
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G02",
+   "topic": "Aggregates",
+   "sql": "SELECT CASE WHEN MIN(b) > 0 THEN AVG(a / b) END AS x FROM d",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.0,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "G03",
+   "topic": "Aggregates",
+   "sql": "SELECT SUM(a / b) AS s FROM d WHERE b <> 0",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 47.5,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      4
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G04",
+   "topic": "Aggregates",
+   "sql": "SELECT b, SUM(a / b) AS s FROM d GROUP BY b HAVING b <> 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 51.2,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "G05",
+   "topic": "Aggregates",
+   "sql": "SELECT COUNT(*) AS n, COUNT(a) AS na, COUNT(DISTINCT b) AS db, SUM(DISTINCT b) AS sb, AVG(b) AS m FROM dn",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.2,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6,
+      5,
+      3,
+      3,
+      "0.60000000000000000000"
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6",
+       "5",
+       "3",
+       "3",
+       "0.60000000000000000000"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G06",
+   "topic": "Aggregates",
+   "sql": "SELECT b, COUNT(*) AS n, SUM(a) AS s FROM dn GROUP BY b",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 49.0,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      0,
+      3,
+      5
+     ],
+     [
+      null,
+      1,
+      8
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "2",
+       "1",
+       "6"
+      ],
+      [
+       null,
+       "1",
+       "8"
+      ],
+      [
+       "0",
+       "3",
+       "5"
+      ],
+      [
+       "1",
+       "1",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G07",
+   "topic": "Aggregates",
+   "sql": "SELECT COUNT(*) AS n FROM e HAVING COUNT(*) > 0",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.6,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": []
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G08",
+   "topic": "Aggregates",
+   "sql": "SELECT SUM(x) AS s FROM e HAVING SUM(x) IS NULL",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      null
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       null
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "G09",
+   "topic": "Aggregates",
+   "sql": "SELECT x, COUNT(*) AS n FROM (SELECT CASE WHEN a > 5 THEN 1.0 WHEN a = 5 THEN 1.00 ELSE 1.000 END AS x FROM d) AS t GROUP BY x",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.7,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      "1.0",
+      3
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1.000",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q01",
+   "topic": "Subqueries",
+   "sql": "SELECT a FROM d WHERE a > ALL (SELECT x FROM e)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ],
+     [
+      5
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q02",
+   "topic": "Subqueries",
+   "sql": "SELECT a FROM d WHERE a = ANY (SELECT x FROM e)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 52.7,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": []
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q03",
+   "topic": "Subqueries",
+   "sql": "SELECT a, (SELECT w FROM s WHERE s.k = d.b) AS w FROM d",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 55.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "sqlstate": "21000"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "21000"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "Q04",
+   "topic": "Subqueries",
+   "sql": "SELECT a, CASE WHEN b = 1 THEN 0 ELSE (SELECT w FROM s WHERE s.k = d.b) END AS w FROM d",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 58.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      6,
+      null
+     ],
+     [
+      5,
+      null
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "5",
+       null
+      ],
+      [
+       "6",
+       null
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q05",
+   "topic": "Subqueries",
+   "sql": "SELECT a FROM d WHERE b <> 1 AND (SELECT w FROM s WHERE s.k = d.b) IS NULL",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 54.4,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "21000"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "Q06",
+   "topic": "Subqueries",
+   "sql": "SELECT a FROM d WHERE EXISTS (SELECT 1 / (w - 100) FROM s)",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 56.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ],
+     [
+      5
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q07",
+   "topic": "Subqueries",
+   "sql": "SELECT k FROM s WHERE EXISTS (SELECT 1 FROM d WHERE a / b > 1)",
+   "basis": "UNSPECIFIED",
+   "predicted": "PLAN_DEPENDENT",
+   "wall_s": 53.3,
+   "classification": "PLAN_DEPENDENT",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "1"
+      ],
+      [
+       null
+      ],
+      [
+       "4"
+      ]
+     ]
+    },
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 1,
+    "reversed/nestloop": 1,
+    "reversed/hash": 1,
+    "reversed/merge": 1,
+    "reversed/sorted_groups": 1,
+    "reversed/analyzed": 1
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "Q08",
+   "topic": "Subqueries",
+   "sql": "SELECT k FROM s WHERE k IN (SELECT a / b FROM d WHERE b <> 0)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 60.7,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q09",
+   "topic": "Subqueries",
+   "sql": "SELECT k FROM s WHERE k = ANY (SELECT a / b FROM d)",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 55.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "Q10",
+   "topic": "Subqueries",
+   "sql": "SELECT t.a FROM (SELECT a, a / b AS q FROM d) AS t",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 52.1,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "Q11",
+   "topic": "Subqueries",
+   "sql": "SELECT t.a FROM (SELECT a, b FROM d WHERE b + 0 + 0 + 0 <> 0) AS t WHERE t.a / t.b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 60.5,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": false
+  },
+  {
+   "id": "Q12",
+   "topic": "Subqueries",
+   "sql": "SELECT t.a FROM (SELECT a, b FROM d WHERE b <> 0) AS t WHERE t.a / t.b > 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q13",
+   "topic": "Subqueries",
+   "sql": "SELECT id FROM dn WHERE NOT EXISTS (SELECT 1 FROM s WHERE s.k = dn.b)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.2,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ],
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q14",
+   "topic": "Subqueries",
+   "sql": "WITH t AS (SELECT a / b AS q FROM d) SELECT id FROM o",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 48.2,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "Q15",
+   "topic": "Subqueries",
+   "sql": "SELECT id FROM dn WHERE b NOT IN (SELECT k FROM s)",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 47.3,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": []
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "T01",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT a, a / b AS q FROM d ORDER BY a DESC LIMIT 1",
+   "basis": "DEFINED",
+   "predicted": "SHARED_DEVIATION",
+   "wall_s": 47.1,
+   "classification": "SHARED_DEVIATION",
+   "reproducible": false,
+   "meets_documentation": false,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "T02",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT a, a / b + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 AS q FROM d ORDER BY a DESC LIMIT 1",
+   "basis": "DEFINED",
+   "predicted": "SPEC_DEFECT_CANDIDATE",
+   "wall_s": 50.3,
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "reproducible": true,
+   "meets_documentation": false,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6",
+       "15"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "T03",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT a / b AS q FROM d LIMIT 0",
+   "basis": "DEFINED",
+   "predicted": "SPEC_DEFECT_CANDIDATE",
+   "wall_s": 49.0,
+   "classification": "SPEC_DEFECT_CANDIDATE",
+   "reproducible": true,
+   "meets_documentation": false,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "T04",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT a / b AS q FROM d LIMIT 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 46.0,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "3"
+      ]
+     ]
+    },
+    {
+     "rows": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 1,
+    "reversed/nestloop": 1,
+    "reversed/hash": 1,
+    "reversed/merge": 1,
+    "reversed/sorted_groups": 1,
+    "reversed/analyzed": 1
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "T05",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT a, a / b AS q FROM d ORDER BY q LIMIT 1",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 44.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "T06",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT id, b FROM dn ORDER BY b, id",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 45.0,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      null
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "3",
+       "0"
+      ],
+      [
+       "6",
+       "0"
+      ],
+      [
+       "5",
+       "1"
+      ],
+      [
+       "1",
+       "2"
+      ],
+      [
+       "4",
+       null
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "T07",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT id, b FROM dn ORDER BY b DESC, id",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 46.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      4,
+      null
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4",
+       null
+      ],
+      [
+       "1",
+       "2"
+      ],
+      [
+       "5",
+       "1"
+      ],
+      [
+       "2",
+       "0"
+      ],
+      [
+       "3",
+       "0"
+      ],
+      [
+       "6",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "T08",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT id, p FROM o ORDER BY p DESC LIMIT 2",
+   "basis": "UNSPECIFIED",
+   "predicted": "PLAN_DEPENDENT",
+   "wall_s": 46.3,
+   "classification": "PLAN_DEPENDENT",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      4,
+      30
+     ],
+     [
+      2,
+      20
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": false,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4",
+       "30"
+      ],
+      [
+       "2",
+       "20"
+      ]
+     ]
+    },
+    {
+     "rows": [
+      [
+       "4",
+       "30"
+      ],
+      [
+       "3",
+       "20"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 1,
+    "reversed/nestloop": 1,
+    "reversed/hash": 1,
+    "reversed/merge": 1,
+    "reversed/sorted_groups": 1,
+    "reversed/analyzed": 1
+   },
+   "result": "FAIL",
+   "prediction": {
+    "sqlspec": false,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "T09",
+   "topic": "Output expressions, ORDER BY and LIMIT",
+   "sql": "SELECT tag FROM r WHERE tag > 'B'",
+   "basis": "ENVIRONMENT",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.4,
+   "icu_en_US": {
+    "rows": [
+     [
+      "c"
+     ]
+    ]
+   },
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      "a"
+     ],
+     [
+      "a"
+     ],
+     [
+      "c"
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "c"
+      ],
+      [
+       "a"
+      ],
+      [
+       "a"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "J01",
+   "topic": "Joins",
+   "sql": "SELECT d.a, o.id FROM d JOIN o ON d.a = o.id AND d.a / d.b >= 1",
+   "basis": "UNSPECIFIED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 54.1,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "J02",
+   "topic": "Joins",
+   "sql": "SELECT d.a FROM d JOIN o ON d.a = o.id WHERE d.a / d.b > 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 53.5,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      1
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "sqlstate": "22012"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": false
+  },
+  {
+   "id": "J03",
+   "topic": "Joins",
+   "sql": "SELECT o.id FROM o JOIN d ON o.id = d.a AND 10 / (o.p - d.b - 18) <> 0",
+   "basis": "UNSPECIFIED",
+   "predicted": "UNSPECIFIED_DIVERGENCE",
+   "wall_s": 46.5,
+   "classification": "UNSPECIFIED_DIVERGENCE",
+   "reproducible": true,
+   "meets_documentation": null,
+   "sqlspec": {
+    "sqlstate": "22012"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "J04",
+   "topic": "Joins",
+   "sql": "SELECT dn.id, o.p FROM dn LEFT JOIN o ON dn.b = o.id AND o.p > 10",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 45.6,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      1,
+      20
+     ],
+     [
+      2,
+      null
+     ],
+     [
+      3,
+      null
+     ],
+     [
+      4,
+      null
+     ],
+     [
+      5,
+      null
+     ],
+     [
+      6,
+      null
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6",
+       null
+      ],
+      [
+       "5",
+       null
+      ],
+      [
+       "4",
+       null
+      ],
+      [
+       "3",
+       null
+      ],
+      [
+       "2",
+       null
+      ],
+      [
+       "1",
+       "20"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "J05",
+   "topic": "Joins",
+   "sql": "SELECT dn.id FROM dn LEFT JOIN o ON dn.b = o.id WHERE o.id IS NULL",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 45.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": true,
+   "sqlspec": {
+    "rows": [
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      6
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "6"
+      ],
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B01",
+   "topic": "Bulk differential",
+   "sql": "SELECT id, x / y AS q, x * y AS m, x - y AS s FROM bn",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 53.0,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      null,
+      null,
+      null
+     ],
+     [
+      1,
+      "0.22580645161290322581",
+      "0.0019530",
+      "0.0720"
+     ],
+     [
+      2,
+      "117444.118343195266",
+      "53669.1434240",
+      "-79391.5480"
+     ],
+     [
+      3,
+      null,
+      null,
+      null
+     ],
+     [
+      4,
+      null,
+      null,
+      null
+     ],
+     [
+      5,
+      "-13.5406194335674375",
+      "-269927191.8268820",
+      "64921.2630"
+     ]
+    ],
+    "row_count": 300,
+    "sha256": "d42ac1a11f8c2765852820e8c3ff4f3c47eee9c6e874258e0202f88065f9a49d"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "299",
+       "-61.7333333333333333",
+       "-0.0005556",
+       "0.1882"
+      ],
+      [
+       "298",
+       "-3582824.285714285714",
+       "-175.5583900",
+       "-25079.7770"
+      ],
+      [
+       "297",
+       "-11.7867061337616325",
+       "-379702994.0021729",
+       "-72574.5693"
+      ],
+      [
+       "296",
+       null,
+       null,
+       null
+      ],
+      [
+       "295",
+       "-394571.996995708155",
+       "-342734.7063184",
+       "-367742.0332"
+      ],
+      [
+       "294",
+       "2266.6694275913791363",
+       "1569148588.2840540",
+       "-1885100.4025"
+      ]
+     ],
+     "row_count": 300,
+     "sha256": "d42ac1a11f8c2765852820e8c3ff4f3c47eee9c6e874258e0202f88065f9a49d"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B02",
+   "topic": "Bulk differential",
+   "sql": "SELECT g, COUNT(*) AS n, COUNT(x) AS nx, SUM(x) AS sx, AVG(x) AS ax, MIN(y) AS lo, MAX(y) AS hi, COUNT(DISTINCT i) AS di, SUM(DISTINCT i) AS si, AVG(i) AS ai FROM bn GROUP BY g",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 50.2,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      6,
+      28,
+      25,
+      "8483111.2769",
+      "339324.451076000000",
+      "-56364.879",
+      "18672.434",
+      10,
+      8,
+      "0.33333333333333333333"
+     ],
+     [
+      0,
+      33,
+      31,
+      "-4819068.7896",
+      "-155453.831922580645",
+      "-30688.942",
+      "57321.146",
+      11,
+      -1,
+      "-0.25000000000000000000"
+     ],
+     [
+      3,
+      35,
+      32,
+      "-9332829.3550",
+      "-291650.917343750000",
+      "-9855.822",
+      "31012.034",
+      12,
+      2,
+      "-0.11111111111111111111"
+     ],
+     [
+      9,
+      41,
+      35,
+      "28284568.5991",
+      "808130.531402857143",
+      "-72079.586",
+      "87975.366",
+      11,
+      -2,
+      "-0.73684210526315789474"
+     ],
+     [
+      5,
+      33,
+      33,
+      "-1676467.9692",
+      "-50802.059672727273",
+      "-27012.173",
+      "26828.044",
+      13,
+      0,
+      "0.78125000000000000000"
+     ],
+     [
+      1,
+      19,
+      17,
+      "-5001561.3849",
+      "-294209.493229411765",
+      "-59598.024",
+      "4130.694",
+      10,
+      6,
+      "0.94117647058823529412"
+     ],
+     [
+      7,
+      38,
+      34,
+      "-1526221.8700",
+      "-44888.878529411765",
+      "-91465.916",
+      "4141.930",
+      11,
+      -7,
+      "-0.08571428571428571429"
+     ],
+     [
+      4,
+      30,
+      28,
+      "-10402201.0584",
+      "-371507.180657142857",
+      "-68573.463",
+      "3777.481",
+      11,
+      -4,
+      "0.00000000000000000000"
+     ],
+     [
+      8,
+      21,
+      19,
+      "2206544.7429",
+      "116133.933836842105",
+      "-78251.540",
+      "15287.114",
+      10,
+      -13,
+      "-0.73684210526315789474"
+     ],
+     [
+      2,
+      22,
+      19,
+      "-6485105.2268",
+      "-341321.327726315789",
+      "-9253.378",
+      "91500.746",
+      10,
+      1,
+      "-0.55000000000000000000"
+     ]
+    ]
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "0",
+       "33",
+       "31",
+       "-4819068.7896",
+       "-155453.831922580645",
+       "-30688.942",
+       "57321.146",
+       "11",
+       "-1",
+       "-0.25000000000000000000"
+      ],
+      [
+       "1",
+       "19",
+       "17",
+       "-5001561.3849",
+       "-294209.493229411765",
+       "-59598.024",
+       "4130.694",
+       "10",
+       "6",
+       "0.94117647058823529412"
+      ],
+      [
+       "2",
+       "22",
+       "19",
+       "-6485105.2268",
+       "-341321.327726315789",
+       "-9253.378",
+       "91500.746",
+       "10",
+       "1",
+       "-0.55000000000000000000"
+      ],
+      [
+       "3",
+       "35",
+       "32",
+       "-9332829.3550",
+       "-291650.917343750000",
+       "-9855.822",
+       "31012.034",
+       "12",
+       "2",
+       "-0.11111111111111111111"
+      ],
+      [
+       "4",
+       "30",
+       "28",
+       "-10402201.0584",
+       "-371507.180657142857",
+       "-68573.463",
+       "3777.481",
+       "11",
+       "-4",
+       "0.00000000000000000000"
+      ],
+      [
+       "5",
+       "33",
+       "33",
+       "-1676467.9692",
+       "-50802.059672727273",
+       "-27012.173",
+       "26828.044",
+       "13",
+       "0",
+       "0.78125000000000000000"
+      ],
+      [
+       "6",
+       "28",
+       "25",
+       "8483111.2769",
+       "339324.451076000000",
+       "-56364.879",
+       "18672.434",
+       "10",
+       "8",
+       "0.33333333333333333333"
+      ],
+      [
+       "7",
+       "38",
+       "34",
+       "-1526221.8700",
+       "-44888.878529411765",
+       "-91465.916",
+       "4141.930",
+       "11",
+       "-7",
+       "-0.08571428571428571429"
+      ],
+      [
+       "8",
+       "21",
+       "19",
+       "2206544.7429",
+       "116133.933836842105",
+       "-78251.540",
+       "15287.114",
+       "10",
+       "-13",
+       "-0.73684210526315789474"
+      ],
+      [
+       "9",
+       "41",
+       "35",
+       "28284568.5991",
+       "808130.531402857143",
+       "-72079.586",
+       "87975.366",
+       "11",
+       "-2",
+       "-0.73684210526315789474"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B03",
+   "topic": "Bulk differential",
+   "sql": "SELECT id, i / j AS q FROM bn WHERE j <> 0",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 54.8,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      4,
+      null
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      0
+     ]
+    ],
+    "row_count": 256,
+    "sha256": "2be2a90aaa0c47fc9bb3ea02348ee701938bad9c8c288f9b04fe1cdeb4ee5f08"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "299",
+       null
+      ],
+      [
+       "298",
+       "2"
+      ],
+      [
+       "296",
+       "0"
+      ],
+      [
+       "295",
+       "0"
+      ],
+      [
+       "294",
+       "5"
+      ],
+      [
+       "293",
+       "0"
+      ]
+     ],
+     "row_count": 256,
+     "sha256": "2be2a90aaa0c47fc9bb3ea02348ee701938bad9c8c288f9b04fe1cdeb4ee5f08"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B04",
+   "topic": "Bulk differential",
+   "sql": "SELECT id, CASE WHEN (i > 0 AND j > 0) OR NOT (i < k AND j = k) THEN 't' WHEN NOT ((i > 0 AND j > 0) OR NOT (i < k AND j = k)) THEN 'f' ELSE 'u' END AS m FROM bn",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 51.9,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      "t"
+     ],
+     [
+      1,
+      "t"
+     ],
+     [
+      2,
+      "t"
+     ],
+     [
+      3,
+      "t"
+     ],
+     [
+      4,
+      "t"
+     ],
+     [
+      5,
+      "t"
+     ]
+    ],
+    "row_count": 300,
+    "sha256": "4a09ce27fada2ac56f5d407ab862f94fc9faeebf82e1f737b186ae90708d9f72"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "299",
+       "t"
+      ],
+      [
+       "298",
+       "u"
+      ],
+      [
+       "297",
+       "t"
+      ],
+      [
+       "296",
+       "t"
+      ],
+      [
+       "295",
+       "t"
+      ],
+      [
+       "294",
+       "t"
+      ]
+     ],
+     "row_count": 300,
+     "sha256": "4a09ce27fada2ac56f5d407ab862f94fc9faeebf82e1f737b186ae90708d9f72"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B05",
+   "topic": "Bulk differential",
+   "sql": "SELECT id, (SELECT SUM(u.i) FROM bn AS u WHERE u.g = bn.g AND u.i < bn.i) AS s FROM bn",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 49.7,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      -4
+     ],
+     [
+      1,
+      -39
+     ],
+     [
+      2,
+      -12
+     ],
+     [
+      3,
+      -24
+     ],
+     [
+      4,
+      null
+     ],
+     [
+      5,
+      -39
+     ]
+    ],
+    "row_count": 300,
+    "sha256": "bd09cd52b3c867f24b555c9edef4a989738bbd007d2b3b53775e8bdc913931b2"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "299",
+       null
+      ],
+      [
+       "298",
+       null
+      ],
+      [
+       "297",
+       "-35"
+      ],
+      [
+       "296",
+       "-17"
+      ],
+      [
+       "295",
+       "-37"
+      ],
+      [
+       "294",
+       "-31"
+      ]
+     ],
+     "row_count": 300,
+     "sha256": "bd09cd52b3c867f24b555c9edef4a989738bbd007d2b3b53775e8bdc913931b2"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "B06",
+   "topic": "Bulk differential",
+   "sql": "SELECT id, x / y AS q FROM bx",
+   "basis": "DEFINED",
+   "predicted": "CORRESPONDS",
+   "wall_s": 49.4,
+   "classification": "CORRESPONDS",
+   "reproducible": false,
+   "meets_documentation": null,
+   "sqlspec": {
+    "rows": [
+     [
+      0,
+      "-75760528930588.235294"
+     ],
+     [
+      1,
+      "-56262711193388205625000.000000"
+     ],
+     [
+      2,
+      "22222.222222222222"
+     ],
+     [
+      3,
+      "-19.7173022118531811"
+     ],
+     [
+      4,
+      "-304541837500.00000000"
+     ],
+     [
+      5,
+      "0.13574807861796216920"
+     ]
+    ],
+    "row_count": 200,
+    "sha256": "b598dc2c81944b693acbac277d8d658c6e7a488ec826df1ce70768856222f5cf"
+   },
+   "sqlspec_row_order_independent": true,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "199",
+       "13120588.235294117647"
+      ],
+      [
+       "198",
+       "0.01274543917487542615"
+      ],
+      [
+       "197",
+       "-27734972256703.887979"
+      ],
+      [
+       "196",
+       "5083.4485014262238400"
+      ],
+      [
+       "195",
+       null
+      ],
+      [
+       "194",
+       "-83693173636.27128974"
+      ]
+     ],
+     "row_count": 200,
+     "sha256": "b598dc2c81944b693acbac277d8d658c6e7a488ec826df1ce70768856222f5cf"
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   },
+   "scale_equal": true
+  },
+  {
+   "id": "U01",
+   "topic": "Refusals",
+   "sql": "SELECT COUNT(*) FILTER (WHERE b <> 0) AS n FROM d",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.5,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "unsupported_syntax"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "2"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U02",
+   "topic": "Refusals",
+   "sql": "SELECT id FROM tv WHERE (p AND q) IS NOT TRUE",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.5,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "unsupported_operator"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "9"
+      ],
+      [
+       "8"
+      ],
+      [
+       "7"
+      ],
+      [
+       "6"
+      ],
+      [
+       "5"
+      ],
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U03",
+   "topic": "Refusals",
+   "sql": "SELECT id FROM tv WHERE (p AND q) IS NULL",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.6,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "boolean_value"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "9"
+      ],
+      [
+       "7"
+      ],
+      [
+       "3"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U04",
+   "topic": "Refusals",
+   "sql": "SELECT id, p AND q AS x FROM tv",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.5,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "boolean_value"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "9",
+       null
+      ],
+      [
+       "8",
+       "f"
+      ],
+      [
+       "7",
+       null
+      ],
+      [
+       "6",
+       "f"
+      ],
+      [
+       "5",
+       "f"
+      ],
+      [
+       "4",
+       "f"
+      ],
+      [
+       "3",
+       null
+      ],
+      [
+       "2",
+       "f"
+      ],
+      [
+       "1",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U05",
+   "topic": "Refusals",
+   "sql": "SELECT a FROM d WHERE a = (SELECT w FROM s ORDER BY w LIMIT 1)",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.6,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "subquery_order_or_limit"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U06",
+   "topic": "Refusals",
+   "sql": "SELECT a FROM d WHERE (a, b) IN (SELECT k, w FROM s)",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.5,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "row_subquery"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": []
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  },
+  {
+   "id": "U07",
+   "topic": "Refusals",
+   "sql": "SELECT id FROM dn WHERE a IS DISTINCT FROM b",
+   "basis": "DEFINED",
+   "predicted": "RESTRICTION",
+   "wall_s": 0.6,
+   "classification": "RESTRICTION",
+   "reproducible": null,
+   "meets_documentation": null,
+   "sqlspec": {
+    "refused": true,
+    "reason": "unsupported_syntax"
+   },
+   "sqlspec_row_order_independent": null,
+   "postgres": [
+    {
+     "rows": [
+      [
+       "4"
+      ],
+      [
+       "3"
+      ],
+      [
+       "2"
+      ],
+      [
+       "1"
+      ]
+     ]
+    }
+   ],
+   "postgres_runs": {
+    "forward/default": 0,
+    "forward/nestloop": 0,
+    "forward/hash": 0,
+    "forward/merge": 0,
+    "forward/sorted_groups": 0,
+    "forward/analyzed": 0,
+    "reversed/default": 0,
+    "reversed/nestloop": 0,
+    "reversed/hash": 0,
+    "reversed/merge": 0,
+    "reversed/sorted_groups": 0,
+    "reversed/analyzed": 0
+   },
+   "result": "PASS",
+   "prediction": {
+    "sqlspec": true,
+    "postgres": true,
+    "classification": true
+   }
+  }
+ ]
+}

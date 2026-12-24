@@ -1,0 +1,14 @@
+{
+ "forward/default": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "forward/nestloop": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "forward/hash": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "forward/merge": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "forward/sorted_groups": "GroupAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Sort\n        Output: b, a\n        Sort Key: dn.b\n        ->  Seq Scan on public.dn\n              Output: b, a",
+ "forward/analyzed": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "reversed/default": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "reversed/nestloop": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "reversed/hash": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "reversed/merge": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b",
+ "reversed/sorted_groups": "GroupAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Sort\n        Output: b, a\n        Sort Key: dn.b\n        ->  Seq Scan on public.dn\n              Output: b, a",
+ "reversed/analyzed": "HashAggregate\n  Output: b, count(*), sum(a)\n  Group Key: dn.b\n  ->  Seq Scan on public.dn\n        Output: id, a, b"
+}

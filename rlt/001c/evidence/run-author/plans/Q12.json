@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "forward/hash": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "forward/merge": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/default": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/hash": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/merge": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: d.a\n  Filter: ((d.b <> 0) AND ((d.a / d.b) > 1))"
+}

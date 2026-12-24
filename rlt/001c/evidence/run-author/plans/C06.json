@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "forward/hash": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "forward/merge": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/default": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/hash": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/merge": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: a, CASE WHEN (b = 0) THEN (a / b) ELSE 0 END"
+}

@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.o\n  Output: id",
+ "forward/nestloop": "Seq Scan on public.o\n  Output: id",
+ "forward/hash": "Seq Scan on public.o\n  Output: id",
+ "forward/merge": "Seq Scan on public.o\n  Output: id",
+ "forward/sorted_groups": "Seq Scan on public.o\n  Output: id",
+ "forward/analyzed": "Seq Scan on public.o\n  Output: id",
+ "reversed/default": "Seq Scan on public.o\n  Output: id",
+ "reversed/nestloop": "Seq Scan on public.o\n  Output: id",
+ "reversed/hash": "Seq Scan on public.o\n  Output: id",
+ "reversed/merge": "Seq Scan on public.o\n  Output: id",
+ "reversed/sorted_groups": "Seq Scan on public.o\n  Output: id",
+ "reversed/analyzed": "Seq Scan on public.o\n  Output: id"
+}

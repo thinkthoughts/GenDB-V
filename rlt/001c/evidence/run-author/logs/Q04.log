@@ -1,0 +1,174 @@
+{
+  "build": {
+    "echo": {
+      "bytes": 189,
+      "equal": true
+    },
+    "library_files_equal_checked": {
+      "checked_root": "/tmp/rlt-1c-5k_x_bep/library/crate",
+      "files": [
+        "bridge/aggs/avg.rs",
+        "bridge/aggs/distinct.rs",
+        "bridge/aggs/minmax.rs",
+        "bridge/aggs/mod.rs",
+        "bridge/collect.rs",
+        "bridge/constraints.rs",
+        "bridge/equality.rs",
+        "bridge/fns/div.rs",
+        "bridge/fns/extract.rs",
+        "bridge/fns/like.rs",
+        "bridge/fns/mod.rs",
+        "bridge/fns/pad.rs",
+        "bridge/fns/substring.rs",
+        "bridge/mod.rs",
+        "bridge/order.rs",
+        "bridge/params.rs",
+        "bridge/relation.rs",
+        "bridge/typing.rs",
+        "exec/aggs/avg.rs",
+        "exec/aggs/distinct.rs",
+        "exec/aggs/minmax.rs",
+        "exec/aggs/mod.rs",
+        "exec/ast.rs",
+        "exec/chars.rs",
+        "exec/datetime.rs",
+        "exec/domain.rs",
+        "exec/equality.rs",
+        "exec/expr.rs",
+        "exec/fns/div.rs",
+        "exec/fns/extract.rs",
+        "exec/fns/like.rs",
+        "exec/fns/mod.rs",
+        "exec/fns/pad.rs",
+        "exec/fns/substring.rs",
+        "exec/mod.rs",
+        "exec/numeric.rs",
+        "exec/relational.rs",
+        "exec/relational/aggregate.rs",
+        "exec/relational/check.rs",
+        "exec/relational/constraints.rs",
+        "exec/relational/domain.rs",
+        "exec/relational/entry.rs",
+        "exec/relational/eval.rs",
+        "exec/relational/group.rs",
+        "exec/relational/ops.rs",
+        "exec/relational/order.rs",
+        "exec/relational/rows.rs",
+        "exec/relational/schema.rs",
+        "exec/scalar.rs",
+        "exec/text.rs",
+        "exec/value.rs",
+        "spec/aggs/avg.rs",
+        "spec/aggs/distinct.rs",
+        "spec/aggs/minmax.rs",
+        "spec/aggs/mod.rs",
+        "spec/ast.rs",
+        "spec/chars.rs",
+        "spec/constraints.rs",
+        "spec/datetime.rs",
+        "spec/equality.rs",
+        "spec/eval.rs",
+        "spec/fns/div.rs",
+        "spec/fns/extract.rs",
+        "spec/fns/like.rs",
+        "spec/fns/mod.rs",
+        "spec/fns/pad.rs",
+        "spec/fns/substring.rs",
+        "spec/int.rs",
+        "spec/limits.rs",
+        "spec/mod.rs",
+        "spec/numeric.rs",
+        "spec/order.rs",
+        "spec/relation.rs",
+        "spec/scalar.rs",
+        "spec/text.rs",
+        "spec/types.rs",
+        "spec/typing.rs",
+        "spec/value.rs"
+      ]
+    },
+    "record": "/tmp/rlt-1c-5k_x_bep/out-Q04/build/build.json",
+    "status": "ok",
+    "verification": {
+      "encountered-error": false,
+      "encountered-vir-error": false,
+      "errors": 0,
+      "is-verifying-entire-crate": true,
+      "success": true,
+      "verified": 631
+    }
+  },
+  "kind": "gendb-sql-eval",
+  "result": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-Q04/ast.json",
+    "claim": "verified: rows/error == denote_top(db, query_spec()) for db = fixture rows under the query schema (db_wf and constraints_hold checked by verified code); TCB: pinned Verus/rustc/Z3, semantics definition, frontend meaning mapping, fixture input codec, wire codec, shim, loader",
+    "columns": [
+      {
+        "dscale": null,
+        "name": "a",
+        "nullable": false,
+        "pg_type": "integer"
+      },
+      {
+        "dscale": null,
+        "name": "w",
+        "nullable": true,
+        "pg_type": "integer"
+      }
+    ],
+    "fixture": "/tmp/rlt-1c-5k_x_bep/forward.json",
+    "kind": "gendb-sql-run",
+    "library": "/tmp/rlt-1c-5k_x_bep/out-Q04/build/verus/libgendb_sql_query.so",
+    "ordered": false,
+    "row_count": 3,
+    "rows": [
+      [
+        6,
+        null
+      ],
+      [
+        5,
+        null
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "rows_per_table": {
+      "big": 2,
+      "bn": 300,
+      "bx": 200,
+      "d": 3,
+      "dn": 6,
+      "e": 0,
+      "o": 4,
+      "r": 5,
+      "s": 4,
+      "tv": 9
+    },
+    "status": "rows"
+  },
+  "status": "rows",
+  "translate": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-Q04/ast.json",
+    "dialect": "postgres",
+    "kind": "gendb-sql-translate",
+    "label": null,
+    "nodes": 19,
+    "output": {
+      "names": [
+        "a",
+        "w"
+      ],
+      "pg_types": [
+        "integer",
+        "integer"
+      ]
+    },
+    "query_file": null,
+    "schema": "/tmp/rlt-1c-5k_x_bep/schema.sql",
+    "sql": "/tmp/rlt-1c-5k_x_bep/Q04.sql",
+    "status": "ok"
+  }
+}

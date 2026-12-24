@@ -1,0 +1,514 @@
+{
+  "crate_identity": "gendb-sql-crate-v2",
+  "files": [
+    "bridge/aggs/avg.rs",
+    "bridge/aggs/distinct.rs",
+    "bridge/aggs/minmax.rs",
+    "bridge/aggs/mod.rs",
+    "bridge/collect.rs",
+    "bridge/constraints.rs",
+    "bridge/equality.rs",
+    "bridge/fns/div.rs",
+    "bridge/fns/extract.rs",
+    "bridge/fns/like.rs",
+    "bridge/fns/mod.rs",
+    "bridge/fns/pad.rs",
+    "bridge/fns/substring.rs",
+    "bridge/mod.rs",
+    "bridge/order.rs",
+    "bridge/params.rs",
+    "bridge/relation.rs",
+    "bridge/typing.rs",
+    "exec/aggs/avg.rs",
+    "exec/aggs/distinct.rs",
+    "exec/aggs/minmax.rs",
+    "exec/aggs/mod.rs",
+    "exec/ast.rs",
+    "exec/chars.rs",
+    "exec/datetime.rs",
+    "exec/domain.rs",
+    "exec/equality.rs",
+    "exec/expr.rs",
+    "exec/fns/div.rs",
+    "exec/fns/extract.rs",
+    "exec/fns/like.rs",
+    "exec/fns/mod.rs",
+    "exec/fns/pad.rs",
+    "exec/fns/substring.rs",
+    "exec/mod.rs",
+    "exec/numeric.rs",
+    "exec/relational.rs",
+    "exec/relational/aggregate.rs",
+    "exec/relational/check.rs",
+    "exec/relational/constraints.rs",
+    "exec/relational/domain.rs",
+    "exec/relational/entry.rs",
+    "exec/relational/eval.rs",
+    "exec/relational/group.rs",
+    "exec/relational/ops.rs",
+    "exec/relational/order.rs",
+    "exec/relational/rows.rs",
+    "exec/relational/schema.rs",
+    "exec/scalar.rs",
+    "exec/text.rs",
+    "exec/value.rs",
+    "lib.rs",
+    "link.rs",
+    "link/capacity.rs",
+    "link/exists.rs",
+    "link/expr.rs",
+    "link/join.rs",
+    "link/outcome.rs",
+    "link/query.rs",
+    "link/source.rs",
+    "pins/case_subqueries_distinct.rs",
+    "pins/constraint_declarations.rs",
+    "pins/division_and_avg.rs",
+    "pins/mod.rs",
+    "pins/q6_ast.rs",
+    "pins/sum_capacity.rs",
+    "pins/tpch_schema.rs",
+    "spec/aggs/avg.rs",
+    "spec/aggs/distinct.rs",
+    "spec/aggs/minmax.rs",
+    "spec/aggs/mod.rs",
+    "spec/ast.rs",
+    "spec/chars.rs",
+    "spec/constraints.rs",
+    "spec/datetime.rs",
+    "spec/equality.rs",
+    "spec/eval.rs",
+    "spec/fns/div.rs",
+    "spec/fns/extract.rs",
+    "spec/fns/like.rs",
+    "spec/fns/mod.rs",
+    "spec/fns/pad.rs",
+    "spec/fns/substring.rs",
+    "spec/int.rs",
+    "spec/limits.rs",
+    "spec/mod.rs",
+    "spec/numeric.rs",
+    "spec/order.rs",
+    "spec/relation.rs",
+    "spec/scalar.rs",
+    "spec/text.rs",
+    "spec/types.rs",
+    "spec/typing.rs",
+    "spec/value.rs"
+  ],
+  "frozen_root": "/tmp/rlt-1c-5k_x_bep/library/crate",
+  "kind": "gendb-sql-library-check",
+  "run": {
+    "args": [
+      "/tmp/rlt-1c-5k_x_bep/library/crate/src/lib.rs",
+      "--edition=2021",
+      "--crate-type=cdylib",
+      "--crate-name=gendb_verus_sql_library",
+      "--no-cheating",
+      "--output-json",
+      "--error-format=json",
+      "-C",
+      "opt-level=1"
+    ],
+    "artifact": null,
+    "detail": "832 verified, 0 errors",
+    "errors": "",
+    "exit_code": 0,
+    "mode": "verify",
+    "outcome": "verified",
+    "program": "/home/claude/accept/home/verus/0.2026.09.13.671956e/verus-x86-linux/rust_verify",
+    "verification": {
+      "encountered-error": false,
+      "encountered-vir-error": false,
+      "errors": 0,
+      "is-verifying-entire-crate": true,
+      "success": true,
+      "verified": 832
+    },
+    "wall_ns": 68672232137
+  },
+  "scanned": "none: every file is fixed library text (framework text; the author-source rules apply to author files)",
+  "sources": [
+    {
+      "path": "bridge/aggs/avg.rs",
+      "source": "proofs/bridge/aggs/avg.rs"
+    },
+    {
+      "path": "bridge/aggs/distinct.rs",
+      "source": "proofs/bridge/aggs/distinct.rs"
+    },
+    {
+      "path": "bridge/aggs/minmax.rs",
+      "source": "proofs/bridge/aggs/minmax.rs"
+    },
+    {
+      "path": "bridge/aggs/mod.rs",
+      "source": "proofs/bridge/aggs/mod.rs"
+    },
+    {
+      "path": "bridge/collect.rs",
+      "source": "proofs/bridge/collect.rs"
+    },
+    {
+      "path": "bridge/constraints.rs",
+      "source": "proofs/bridge/constraints.rs"
+    },
+    {
+      "path": "bridge/equality.rs",
+      "source": "proofs/bridge/equality.rs"
+    },
+    {
+      "path": "bridge/fns/div.rs",
+      "source": "proofs/bridge/fns/div.rs"
+    },
+    {
+      "path": "bridge/fns/extract.rs",
+      "source": "proofs/bridge/fns/extract.rs"
+    },
+    {
+      "path": "bridge/fns/like.rs",
+      "source": "proofs/bridge/fns/like.rs"
+    },
+    {
+      "path": "bridge/fns/mod.rs",
+      "source": "proofs/bridge/fns/mod.rs"
+    },
+    {
+      "path": "bridge/fns/pad.rs",
+      "source": "proofs/bridge/fns/pad.rs"
+    },
+    {
+      "path": "bridge/fns/substring.rs",
+      "source": "proofs/bridge/fns/substring.rs"
+    },
+    {
+      "path": "bridge/mod.rs",
+      "source": "proofs/bridge/mod.rs"
+    },
+    {
+      "path": "bridge/order.rs",
+      "source": "proofs/bridge/order.rs"
+    },
+    {
+      "path": "bridge/params.rs",
+      "source": "proofs/bridge/params.rs"
+    },
+    {
+      "path": "bridge/relation.rs",
+      "source": "proofs/bridge/relation.rs"
+    },
+    {
+      "path": "bridge/typing.rs",
+      "source": "proofs/bridge/typing.rs"
+    },
+    {
+      "path": "exec/aggs/avg.rs",
+      "source": "interpreter/aggs/avg.rs"
+    },
+    {
+      "path": "exec/aggs/distinct.rs",
+      "source": "interpreter/aggs/distinct.rs"
+    },
+    {
+      "path": "exec/aggs/minmax.rs",
+      "source": "interpreter/aggs/minmax.rs"
+    },
+    {
+      "path": "exec/aggs/mod.rs",
+      "source": "interpreter/aggs/mod.rs"
+    },
+    {
+      "path": "exec/ast.rs",
+      "source": "interpreter/ast.rs"
+    },
+    {
+      "path": "exec/chars.rs",
+      "source": "interpreter/chars.rs"
+    },
+    {
+      "path": "exec/datetime.rs",
+      "source": "interpreter/datetime.rs"
+    },
+    {
+      "path": "exec/domain.rs",
+      "source": "interpreter/domain.rs"
+    },
+    {
+      "path": "exec/equality.rs",
+      "source": "interpreter/equality.rs"
+    },
+    {
+      "path": "exec/expr.rs",
+      "source": "interpreter/expr.rs"
+    },
+    {
+      "path": "exec/fns/div.rs",
+      "source": "interpreter/fns/div.rs"
+    },
+    {
+      "path": "exec/fns/extract.rs",
+      "source": "interpreter/fns/extract.rs"
+    },
+    {
+      "path": "exec/fns/like.rs",
+      "source": "interpreter/fns/like.rs"
+    },
+    {
+      "path": "exec/fns/mod.rs",
+      "source": "interpreter/fns/mod.rs"
+    },
+    {
+      "path": "exec/fns/pad.rs",
+      "source": "interpreter/fns/pad.rs"
+    },
+    {
+      "path": "exec/fns/substring.rs",
+      "source": "interpreter/fns/substring.rs"
+    },
+    {
+      "path": "exec/mod.rs",
+      "source": "interpreter/mod.rs"
+    },
+    {
+      "path": "exec/numeric.rs",
+      "source": "interpreter/numeric.rs"
+    },
+    {
+      "path": "exec/relational.rs",
+      "source": "interpreter/relational.rs"
+    },
+    {
+      "path": "exec/relational/aggregate.rs",
+      "source": "interpreter/relational/aggregate.rs"
+    },
+    {
+      "path": "exec/relational/check.rs",
+      "source": "interpreter/relational/check.rs"
+    },
+    {
+      "path": "exec/relational/constraints.rs",
+      "source": "interpreter/relational/constraints.rs"
+    },
+    {
+      "path": "exec/relational/domain.rs",
+      "source": "interpreter/relational/domain.rs"
+    },
+    {
+      "path": "exec/relational/entry.rs",
+      "source": "interpreter/relational/entry.rs"
+    },
+    {
+      "path": "exec/relational/eval.rs",
+      "source": "interpreter/relational/eval.rs"
+    },
+    {
+      "path": "exec/relational/group.rs",
+      "source": "interpreter/relational/group.rs"
+    },
+    {
+      "path": "exec/relational/ops.rs",
+      "source": "interpreter/relational/ops.rs"
+    },
+    {
+      "path": "exec/relational/order.rs",
+      "source": "interpreter/relational/order.rs"
+    },
+    {
+      "path": "exec/relational/rows.rs",
+      "source": "interpreter/relational/rows.rs"
+    },
+    {
+      "path": "exec/relational/schema.rs",
+      "source": "interpreter/relational/schema.rs"
+    },
+    {
+      "path": "exec/scalar.rs",
+      "source": "interpreter/scalar.rs"
+    },
+    {
+      "path": "exec/text.rs",
+      "source": "interpreter/text.rs"
+    },
+    {
+      "path": "exec/value.rs",
+      "source": "interpreter/value.rs"
+    },
+    {
+      "path": "lib.rs",
+      "source": "library.rs"
+    },
+    {
+      "path": "link.rs",
+      "source": "proofs/link/mod.rs"
+    },
+    {
+      "path": "link/capacity.rs",
+      "source": "proofs/link/capacity.rs"
+    },
+    {
+      "path": "link/exists.rs",
+      "source": "proofs/link/exists.rs"
+    },
+    {
+      "path": "link/expr.rs",
+      "source": "proofs/link/expr.rs"
+    },
+    {
+      "path": "link/join.rs",
+      "source": "proofs/link/join.rs"
+    },
+    {
+      "path": "link/outcome.rs",
+      "source": "proofs/link/outcome.rs"
+    },
+    {
+      "path": "link/query.rs",
+      "source": "proofs/link/query.rs"
+    },
+    {
+      "path": "link/source.rs",
+      "source": "proofs/link/source.rs"
+    },
+    {
+      "path": "pins/case_subqueries_distinct.rs",
+      "source": "proofs/examples/case_subqueries_distinct.rs"
+    },
+    {
+      "path": "pins/constraint_declarations.rs",
+      "source": "proofs/examples/constraint_declarations.rs"
+    },
+    {
+      "path": "pins/division_and_avg.rs",
+      "source": "proofs/examples/division_and_avg.rs"
+    },
+    {
+      "path": "pins/mod.rs",
+      "source": "proofs/examples/mod.rs"
+    },
+    {
+      "path": "pins/q6_ast.rs",
+      "source": "proofs/examples/q6_ast.rs"
+    },
+    {
+      "path": "pins/sum_capacity.rs",
+      "source": "proofs/examples/sum_capacity.rs"
+    },
+    {
+      "path": "pins/tpch_schema.rs",
+      "source": "proofs/examples/tpch_schema.rs"
+    },
+    {
+      "path": "spec/aggs/avg.rs",
+      "source": "semantics/aggs/avg.rs"
+    },
+    {
+      "path": "spec/aggs/distinct.rs",
+      "source": "semantics/aggs/distinct.rs"
+    },
+    {
+      "path": "spec/aggs/minmax.rs",
+      "source": "semantics/aggs/minmax.rs"
+    },
+    {
+      "path": "spec/aggs/mod.rs",
+      "source": "semantics/aggs/mod.rs"
+    },
+    {
+      "path": "spec/ast.rs",
+      "source": "syntax/ast.rs"
+    },
+    {
+      "path": "spec/chars.rs",
+      "source": "semantics/chars.rs"
+    },
+    {
+      "path": "spec/constraints.rs",
+      "source": "semantics/constraints.rs"
+    },
+    {
+      "path": "spec/datetime.rs",
+      "source": "semantics/datetime.rs"
+    },
+    {
+      "path": "spec/equality.rs",
+      "source": "semantics/equality.rs"
+    },
+    {
+      "path": "spec/eval.rs",
+      "source": "semantics/eval.rs"
+    },
+    {
+      "path": "spec/fns/div.rs",
+      "source": "semantics/fns/div.rs"
+    },
+    {
+      "path": "spec/fns/extract.rs",
+      "source": "semantics/fns/extract.rs"
+    },
+    {
+      "path": "spec/fns/like.rs",
+      "source": "semantics/fns/like.rs"
+    },
+    {
+      "path": "spec/fns/mod.rs",
+      "source": "semantics/fns/mod.rs"
+    },
+    {
+      "path": "spec/fns/pad.rs",
+      "source": "semantics/fns/pad.rs"
+    },
+    {
+      "path": "spec/fns/substring.rs",
+      "source": "semantics/fns/substring.rs"
+    },
+    {
+      "path": "spec/int.rs",
+      "source": "semantics/int.rs"
+    },
+    {
+      "path": "spec/limits.rs",
+      "source": "semantics/limits.rs"
+    },
+    {
+      "path": "spec/mod.rs",
+      "source": "spec.rs"
+    },
+    {
+      "path": "spec/numeric.rs",
+      "source": "semantics/numeric.rs"
+    },
+    {
+      "path": "spec/order.rs",
+      "source": "semantics/order.rs"
+    },
+    {
+      "path": "spec/relation.rs",
+      "source": "semantics/relation.rs"
+    },
+    {
+      "path": "spec/scalar.rs",
+      "source": "semantics/scalar.rs"
+    },
+    {
+      "path": "spec/text.rs",
+      "source": "semantics/text.rs"
+    },
+    {
+      "path": "spec/types.rs",
+      "source": "syntax/types.rs"
+    },
+    {
+      "path": "spec/typing.rs",
+      "source": "semantics/typing.rs"
+    },
+    {
+      "path": "spec/value.rs",
+      "source": "semantics/value.rs"
+    }
+  ],
+  "toolchain": {
+    "commit": "671956ec527d3b7164779f767bdbfe769bedce6c",
+    "rust": "1.98.1-x86_64-unknown-linux-gnu",
+    "verus": "0.2026.09.13.671956e"
+  }
+}

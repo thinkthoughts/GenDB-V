@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "forward/nestloop": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "forward/hash": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "forward/merge": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "forward/sorted_groups": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "forward/analyzed": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/default": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/nestloop": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/hash": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/merge": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/sorted_groups": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)",
+ "reversed/analyzed": "Seq Scan on public.dn\n  Output: id, COALESCE(a, (100 / b))\n  Filter: (dn.id <> 3)"
+}

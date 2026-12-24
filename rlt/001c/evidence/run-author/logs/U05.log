@@ -1,0 +1,20 @@
+{
+  "kind": "gendb-sql-eval",
+  "status": "refused",
+  "translate": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-U05/ast.json",
+    "dialect": "postgres",
+    "kind": "gendb-sql-translate",
+    "label": null,
+    "query_file": null,
+    "refusal": {
+      "detail": "ORDER BY / LIMIT / OFFSET inside a subquery",
+      "path": "query/where/subquery",
+      "reason": "subquery_order_or_limit",
+      "sql": "SELECT w FROM s ORDER BY w LIMIT 1"
+    },
+    "schema": "/tmp/rlt-1c-5k_x_bep/schema.sql",
+    "sql": "/tmp/rlt-1c-5k_x_bep/U05.sql",
+    "status": "refused"
+  }
+}

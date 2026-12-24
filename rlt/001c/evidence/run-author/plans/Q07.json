@@ -1,0 +1,14 @@
+{
+ "forward/default": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "forward/nestloop": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "forward/hash": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "forward/merge": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "forward/sorted_groups": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "forward/analyzed": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/default": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/nestloop": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/hash": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/merge": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/sorted_groups": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w",
+ "reversed/analyzed": "Result\n  Output: s.k\n  One-Time Filter: (InitPlan 1).col1\n  InitPlan 1\n    ->  Seq Scan on public.d\n          Filter: ((d.a / d.b) > 1)\n  ->  Seq Scan on public.s\n        Output: s.k, s.w"
+}

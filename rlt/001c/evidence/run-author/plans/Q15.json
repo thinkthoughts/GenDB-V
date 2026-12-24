@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "forward/nestloop": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "forward/hash": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "forward/merge": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "forward/sorted_groups": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "forward/analyzed": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/default": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/nestloop": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/hash": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/merge": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/sorted_groups": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k",
+ "reversed/analyzed": "Seq Scan on public.dn\n  Output: dn.id\n  Filter: (NOT (ANY (dn.b = (hashed SubPlan 1).col1)))\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.k"
+}

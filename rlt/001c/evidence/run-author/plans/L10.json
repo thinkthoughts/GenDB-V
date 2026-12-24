@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "forward/nestloop": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "forward/hash": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "forward/merge": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "forward/sorted_groups": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "forward/analyzed": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/default": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/nestloop": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/hash": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/merge": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/sorted_groups": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))",
+ "reversed/analyzed": "Seq Scan on public.dn\n  Output: id\n  Filter: (dn.a <> ALL ('{5,NULL}'::integer[]))"
+}

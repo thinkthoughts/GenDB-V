@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "forward/nestloop": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "forward/hash": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "forward/merge": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "forward/sorted_groups": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "forward/analyzed": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/default": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/nestloop": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/hash": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/merge": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/sorted_groups": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)",
+ "reversed/analyzed": "Seq Scan on public.bn\n  Output: id, (x / y), (x * y), (x - y)"
+}

@@ -1,0 +1,14 @@
+{
+ "forward/default": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/nestloop": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/hash": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/merge": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/sorted_groups": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "forward/analyzed": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/default": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/nestloop": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/hash": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/merge": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/sorted_groups": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b",
+ "reversed/analyzed": "Aggregate\n  Output: CASE WHEN (min(b) > 0) THEN avg((a / b)) ELSE NULL::numeric END\n  ->  Seq Scan on public.d\n        Output: a, b"
+}

@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "forward/nestloop": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "forward/hash": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "forward/merge": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "forward/sorted_groups": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "forward/analyzed": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/default": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/nestloop": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/hash": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/merge": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/sorted_groups": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)",
+ "reversed/analyzed": "Seq Scan on public.tv\n  Output: id\n  Filter: ((tv.p AND tv.q) IS NULL)"
+}

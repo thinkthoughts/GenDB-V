@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "forward/nestloop": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "forward/hash": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "forward/merge": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "forward/sorted_groups": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "forward/analyzed": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/default": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/nestloop": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/hash": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/merge": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/sorted_groups": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)",
+ "reversed/analyzed": "Seq Scan on public.r\n  Output: tag\n  Filter: (r.tag > 'B'::text)"
+}

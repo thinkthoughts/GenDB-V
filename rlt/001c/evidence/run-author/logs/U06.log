@@ -1,0 +1,20 @@
+{
+  "kind": "gendb-sql-eval",
+  "status": "refused",
+  "translate": {
+    "ast": "/tmp/rlt-1c-5k_x_bep/out-U06/ast.json",
+    "dialect": "postgres",
+    "kind": "gendb-sql-translate",
+    "label": null,
+    "query_file": null,
+    "refusal": {
+      "detail": "row-valued comparison with a subquery",
+      "path": "query/where",
+      "reason": "row_subquery",
+      "sql": "(a, b) IN (SELECT k, w FROM s)"
+    },
+    "schema": "/tmp/rlt-1c-5k_x_bep/schema.sql",
+    "sql": "/tmp/rlt-1c-5k_x_bep/U06.sql",
+    "status": "refused"
+  }
+}

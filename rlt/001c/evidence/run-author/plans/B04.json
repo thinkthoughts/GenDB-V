@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/nestloop": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/hash": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/merge": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/sorted_groups": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "forward/analyzed": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/default": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/nestloop": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/hash": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/merge": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/sorted_groups": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END",
+ "reversed/analyzed": "Seq Scan on public.bn\n  Output: id, CASE WHEN (((i > 0) AND (j > 0)) OR (i >= k) OR (j <> k)) THEN 't'::text WHEN (((i <= 0) OR (j <= 0)) AND (i < k) AND (j = k)) THEN 'f'::text ELSE 'u'::text END"
+}

@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "forward/hash": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "forward/merge": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/default": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/hash": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/merge": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: d.a, (SubPlan 1)\n  SubPlan 1\n    ->  Seq Scan on public.s\n          Output: s.w\n          Filter: (s.k = d.b)"
+}

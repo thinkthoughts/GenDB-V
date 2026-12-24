@@ -1,0 +1,14 @@
+{
+ "forward/default": "Seq Scan on public.d\n  Output: d.a",
+ "forward/nestloop": "Seq Scan on public.d\n  Output: d.a",
+ "forward/hash": "Seq Scan on public.d\n  Output: d.a",
+ "forward/merge": "Seq Scan on public.d\n  Output: d.a",
+ "forward/sorted_groups": "Seq Scan on public.d\n  Output: d.a",
+ "forward/analyzed": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/default": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/nestloop": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/hash": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/merge": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/sorted_groups": "Seq Scan on public.d\n  Output: d.a",
+ "reversed/analyzed": "Seq Scan on public.d\n  Output: d.a"
+}
