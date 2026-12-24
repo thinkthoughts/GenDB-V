@@ -420,8 +420,9 @@ def admission(run, home, binary, python, keep):
         return r, (found[0] if found else None)
 
     def admitted(work):
-        """The admitted query crates a work folder records."""
-        return any('"selected": true' in p.read_text() for p in Path(work).rglob("resolution.json"))
+        """Whether the import summary of a work folder records its one query as admitted."""
+        p = Path(work) / "steps/import/summary.json"
+        return p.is_file() and [q["status"] for q in json.loads(p.read_text())["queries"]] == ["admitted"]
 
     # A00
     pub = published_copy(tmp / "pub")
@@ -453,7 +454,7 @@ def admission(run, home, binary, python, keep):
     for id, m in (("A01", "C05a"), ("A02", "C04a"), ("A03", "C06c")):
         w = tmp / ("w" + id)
         r = imp(f"{id}-import", published_copy(tmp / ("pub" + id), m), w)
-        records = "\n".join(p.read_text() for n in ("evaluation.json", "source.json") for p in w.rglob(n))
+        records = "\n".join(p.read_text() for n in ("summary.json", "evaluation.json", "source.json") for p in (w / "steps/import").rglob(n))
         if id == "A02":
             ans = serve("A02-serve", w, "-1")[1] if admitted(w) else None
             ok, seen = ans == [[4]], {"admitted": admitted(w), "$1=-1": ans}
@@ -472,7 +473,7 @@ def admission(run, home, binary, python, keep):
     r2 = imp("A04-fresh", pub, fresh_w)
     ok = before != tree_digest(pub) and r["exit"] == 0 and r["wall_s"] < 30 and not admitted(fresh_w)
     run.add("A04", "integrity", "PASS" if ok else "FAIL", expect["A04"],
-            {"rerun_exit": r["exit"], "rerun_wall_s": r["wall_s"], "rerun_reports": "closed summary" if '"closed"' in run.text(r) else "other", "fresh_import_admitted": admitted(fresh_w)}, run=short(r))
+            {"content_changed": before != tree_digest(pub), "rerun_exit": r["exit"], "rerun_wall_s": r["wall_s"], "admission_still_listed": admitted(w0), "rerun_reports": "import: done earlier" if "import: done earlier" in run.text(r) else "other", "fresh_import_admitted": admitted(fresh_w)}, run=short(r))
 
     # A05: runtime crate cache
     pub2 = published_copy(tmp / "pub2")
@@ -619,9 +620,6 @@ class Postgres:
             subprocess.run([*self.prefix, str(self.bin / "pg_ctl"), "-D", str(self.dir / "data"), "-m", "immediate", "stop"], capture_output=True, cwd="/")
 
 
-SQLSTATE = {"numeric_value_out_of_range": "22003", "division_by_zero": "22012", "cardinality_violation": "21000"}
-
-
 def semantics(run, home, binary, python):
     s = REG["semantics"]
     tmp = Path(tempfile.mkdtemp(prefix="rlt-sem-"))
@@ -672,8 +670,8 @@ def evaluator_answer(text):
     for v in walk_dicts(d):
         if v.get("status") == "rows" and "rows" in v:
             return {"rows": v["rows"]}
-        if v.get("status") == "sql_error":
-            return {"sqlstate": v.get("sqlstate") or SQLSTATE.get(v.get("error_kind"), str(v.get("error_kind")))}
+        if v.get("status") == "sql_error" and v.get("sqlstate"):
+            return {"sqlstate": v["sqlstate"]}
     return {"failure": text[:600]}
 
 
