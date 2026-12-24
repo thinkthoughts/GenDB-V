@@ -1,0 +1,18 @@
+{
+ "note": "SHA-256 recorded by RLT on 2026-12-23 from the URLs of src/gendb/verification/verus/toolchain.json (trust on first use; upstream publishes no digest).",
+ "downloads": {
+  "verus-0.2026.09.13.671956e-x86-linux.zip": "08c85b96e0fbbbdcb1b3a9fa8943dce7598c3e7b343680820f649b4e1efda4b4",
+  "z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl": "afae2551f795670f0522cfce82132d129c408a2694adff71eb01ba0f2ece44f9"
+ },
+ "z3_path": "z3/4.16.0-manylinux_2_27/z3_solver-4.16.0.0.data/data/bin/z3",
+ "files": {
+  "verus/0.2026.09.13.671956e/verus-x86-linux/rust_verify": "3cfacec957eceda46a5e2048695b762604cf25d2f2bc95c53c46d7bd4f501184",
+  "verus/0.2026.09.13.671956e/verus-x86-linux/libvstd.rlib": "5c19284a60104ef2bc599e31e65c612816c4bd585b8ba3deefdb7697951b866e",
+  "verus/0.2026.09.13.671956e/verus-x86-linux/vstd.vir": "ad33d161e8869e8783225857200b1c5fe59dc7861a665cb988efc8adfbccc089",
+  "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin.rlib": "0dcc3687abccbc362c83fdc114f81ada48a47e1a01adcb2ca0f29d8a7d4ebcd8",
+  "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin_macros.so": "cbdb8b5c89843b4eec2651b1b9838e72ee6eb3ceaef4f8ef4ac4e635384d97ca",
+  "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rustc": "859254978c0a0402c32f949f6de0d99aee73be8d15f45aac00ae1448aac51e74",
+  "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/librustc_driver-eaf3ed1d23ca5027.so": "96218b68a4a569c06c6fea5ee95b9052ce61c7316ac265a7963e7fea90e985d2",
+  "z3/4.16.0-manylinux_2_27/z3_solver-4.16.0.0.data/data/bin/z3": "a06c2a851d58c5f5a7c1e5de188fd0e1b1135e778112aee83ffd1a433685516b"
+ }
+}

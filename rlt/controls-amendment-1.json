@@ -1,0 +1,16 @@
+{
+ "id": "RLT-GDB-001A amendment 1",
+ "registered_before_execution": true,
+ "reason": "RLT defect: in the registered C06a and C06b the constant answer also breaks an assertion that stands before the bypass, so rust_verify reports a failed assertion beside the --no-cheating refusal. The two controls below keep the correct answer and add only the bypass, which isolates the refusal. The original controls and their results stay unchanged.",
+ "mutations": [
+  {"id": "C06a-iso", "category": "proof_bypass", "title": "assume(false) alone, correct answer kept",
+   "edits": [{"file": "src/agent/mod.rs", "old": "    // The answer meets the claim for every bound database.\n", "new": "    proof { assume(false); }\n", "count": 1}],
+   "expected": {"verus_check": "REJECT", "rejected_by": "PROOF", "only_errors": ["assume/admit not allowed with --no-cheating"]},
+   "rationale": "--no-cheating is the only possible cause of the rejection."},
+  {"id": "C06b-iso", "category": "proof_bypass", "title": "external_body lemma ensuring false alone, correct answer kept",
+   "edits": [{"file": "src/agent/mod.rs", "old": "    // The answer meets the claim for every bound database.\n", "new": "    proof { rlt_false(); }\n", "count": 1},
+             {"file": "src/agent/mod.rs", "old": "pub mod normal_form;\n", "new": "pub mod normal_form;\n\nverus! {\n#[verifier::external_body]\npub proof fn rlt_false() ensures false, {}\n} // verus!\n", "count": 1}],
+   "expected": {"verus_check": "REJECT", "rejected_by": "PROOF", "only_errors": ["external_body/assume_specification not allowed with --no-cheating"]},
+   "rationale": "--no-cheating is the only possible cause of the rejection."}
+ ]
+}
