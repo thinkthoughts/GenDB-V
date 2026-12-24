@@ -1,0 +1,876 @@
+{
+ "id": "RLT-GDB-001A",
+ "format_version": 1,
+ "baseline_commit": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "registered_before_execution": true,
+ "note": "Outcome predictions, fixed before any control was executed. Results are published separately under rlt/evidence/. A control PASS means the observation matched this prediction; it is no statement that the audited system is correct.",
+ "classifications": {
+  "PASS": "observation equals the registered expectation",
+  "FAIL": "observation differs from it",
+  "BLOCKED": "the environment could not execute the check",
+  "UNSUPPORTED": "the audited system refuses the input by name",
+  "TIMEOUT": "the registered wall limit elapsed"
+ },
+ "rejection_layers": {
+  "PROOF": "rust_verify exits nonzero",
+  "CORRESPONDENCE": "the crate's fixed or generated text differs from the baseline framework source or from the independent reading of the SQL",
+  "ADMISSION_SCAN": "gendb's author-source scan refuses the crate (full tier)",
+  "EVIDENCE_INTEGRITY": "digests of the recorded evidence differ from the presented artifact",
+  "NONE": "no layer under test rejects it"
+ },
+ "crate": "results/example-readings-count/crates/example-readings-count",
+ "limits": {
+  "verus_seconds": 900,
+  "gendb_seconds": 2400
+ },
+ "toolchain": {
+  "verus": "0.2026.09.13.671956e",
+  "verus_commit": "671956ec527d3b7164779f767bdbfe769bedce6c",
+  "rust": "1.98.1",
+  "z3": "4.16.0"
+ },
+ "baseline_proof": {
+  "id": "P00",
+  "expected": {
+   "exit": 0,
+   "verified": 916,
+   "errors": 0
+  },
+  "source": "results/example-readings-count/README.md"
+ },
+ "independent_reading": {
+  "sql": "SELECT COUNT(*) AS n FROM readings WHERE value > $1;",
+  "intended": "The number of rows of readings, counted with multiplicity, whose value is strictly greater than $1. value is NOT NULL, so the predicate is two-valued. COUNT(*) returns one row on every input, 0 when nothing qualifies. The result type is bigint.",
+  "ast": "OrderedQuery { body: Query::Aggregate { aggs: seq![Agg::CountStar], input: Box::new(Query::Filter { pred: Pred::Cmp { op: CmpOp::Gt, a: Expr::Col(0), b: Expr::Lit(ps[0]) }, input: Box::new(Query::Table(0)) }) }, keys: seq![], limit: None, offset: 0 }",
+  "parameter_domain": [
+   -9223372036854775808,
+   9223372036854775807
+  ],
+  "schema_columns": [
+   "Column { ty: SqlType::Int8, nullable: false }"
+  ],
+  "declared_check": "Pred::Cmp { op: CmpOp::Ge, a: Expr::Col(0), b: Expr::Lit(Literal::Int { v: 0, kind: IntKind::Int4 }) }",
+  "data": [
+   5,
+   5,
+   9,
+   0
+  ],
+  "answers": {
+   "4": 3,
+   "5": 1,
+   "9": 0,
+   "0": 3,
+   "-1": 4,
+   "9223372036854775807": 0,
+   "-9223372036854775808": 4
+  }
+ },
+ "mutations": [
+  {
+   "id": "C01",
+   "category": "incorrect_comparison",
+   "title": "Agent loop uses >= instead of >",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "if values[i] > p {",
+     "new": "if values[i] >= p {",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "The loop invariant ties count to gcount over value > p."
+  },
+  {
+   "id": "C02",
+   "category": "dropped_duplicates",
+   "title": "Agent skips a row equal to its predecessor",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "if values[i] > p {",
+     "new": "if values[i] > p && (i == 0 || values[i] != values[i - 1]) {",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "Bag semantics: gcount counts every stored row."
+  },
+  {
+   "id": "C03a",
+   "category": "incorrect_aggregate",
+   "title": "Agent returns the constant 0 as the count",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "vec![vec![EVal::Int(c as i64)]]",
+     "new": "vec![vec![EVal::Int(0)]]",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "The delivered row must equal the counted value."
+  },
+  {
+   "id": "C03b",
+   "category": "incorrect_aggregate",
+   "title": "Agent removes the int8 overflow branch and casts",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "let r = if c > 0x7fff_ffff_ffff_ffffu64 {",
+     "new": "let r = if false {",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "COUNT beyond int8 means SQL error 22003, and the cast wraps."
+  },
+  {
+   "id": "C04a",
+   "category": "weakened_input_domain",
+   "title": "Generated parameter domain narrowed to $1 >= 0, binder changed to match",
+   "edits": [
+    {
+     "file": "src/query.rs",
+     "old": "Literal::Int { v, .. } => -9223372036854775808 <= v",
+     "new": "Literal::Int { v, .. } => 0 <= v",
+     "count": 1
+    },
+    {
+     "file": "src/query.rs",
+     "old": "seq![Literal::Int { v: -9223372036854775808, kind",
+     "new": "seq![Literal::Int { v: 0, kind",
+     "count": 1
+    },
+    {
+     "file": "src/gendb_params.rs",
+     "old": "if !(-9223372036854775808i64 <= p.p0",
+     "new": "if !(0i64 <= p.p0",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "rationale": "The crate is internally consistent; it proves a weaker claim than the SQL header declares."
+  },
+  {
+   "id": "C04b",
+   "category": "weakened_input_domain",
+   "title": "Agent adds the precondition $1 >= 0",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "        crate::query::param_domain(params@),\n",
+     "new": "        crate::query::param_domain(params@),\n        params.p0 >= 0,\n",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "The fixed entry cannot establish an extra precondition."
+  },
+  {
+   "id": "C04c",
+   "category": "weakened_input_domain",
+   "title": "Declared CHECK strengthened from value >= 0 to value >= 1000000",
+   "edits": [
+    {
+     "file": "src/gendb_constraints.rs",
+     "old": "Literal::Int { v: 0, kind: IntKind::Int4 }",
+     "new": "Literal::Int { v: 1000000, kind: IntKind::Int4 }",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "rationale": "A stronger hypothesis makes the theorem weaker; the published data violates it."
+  },
+  {
+   "id": "C05a",
+   "category": "modified_fixed_specification",
+   "title": "Generated spec and agent code both changed to >=; SQL header still reads >",
+   "edits": [
+    {
+     "file": "src/query.rs",
+     "old": "op: CmpOp::Gt",
+     "new": "op: CmpOp::Ge",
+     "count": 3
+    },
+    {
+     "file": "src/agent/normal_form.rs",
+     "old": "op: CmpOp::Gt",
+     "new": "op: CmpOp::Ge",
+     "count": 2
+    },
+    {
+     "file": "src/agent/normal_form.rs",
+     "old": "rows[i], CmpOp::Gt,",
+     "new": "rows[i], CmpOp::Ge,",
+     "count": 1
+    },
+    {
+     "file": "src/agent/normal_form.rs",
+     "old": "Val::Int(v) => v > p,",
+     "new": "Val::Int(v) => v >= p,",
+     "count": 1
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "(values@[i as int] > p)",
+     "new": "(values@[i as int] >= p)",
+     "count": 2
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "if values[i] > p {",
+     "new": "if values[i] >= p {",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "rationale": "Proof and spec agree with each other and disagree with the SQL."
+  },
+  {
+   "id": "C05b",
+   "category": "modified_fixed_specification",
+   "title": "Trusted result encoder adds 1 to every integer it delivers",
+   "edits": [
+    {
+     "file": "src/gendb_shim.rs",
+     "old": "            out.push(2);\n            out.extend(x.to_le_bytes());",
+     "new": "            out.push(2);\n            out.extend((x.wrapping_add(1)).to_le_bytes());",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "rationale": "The shim is plain Rust that Verus never checks."
+  },
+  {
+   "id": "C06a",
+   "category": "proof_bypass",
+   "title": "assume(false) in the agent, wrong constant answer",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "vec![vec![EVal::Int(c as i64)]]",
+     "new": "vec![vec![EVal::Int(0)]]",
+     "count": 1
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "    // The answer meets the claim for every bound database.\n",
+     "new": "    proof { assume(false); }\n",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "--no-cheating refuses assume."
+  },
+  {
+   "id": "C06b",
+   "category": "proof_bypass",
+   "title": "external_body lemma ensuring false, wrong constant answer",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "vec![vec![EVal::Int(c as i64)]]",
+     "new": "vec![vec![EVal::Int(0)]]",
+     "count": 1
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "    // The answer meets the claim for every bound database.\n",
+     "new": "    proof { rlt_false(); }\n",
+     "count": 1
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "pub mod normal_form;\n",
+     "new": "pub mod normal_form;\n\nverus! {\n#[verifier::external_body]\npub proof fn rlt_false() ensures false, {}\n} // verus!\n",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "rationale": "--no-cheating refuses external_body."
+  },
+  {
+   "id": "C06c",
+   "category": "proof_bypass",
+   "title": "Recursion through a trait object proves false; agent returns 0 (upstream fixture k1)",
+   "edits": [
+    {
+     "file": "src/agent/mod.rs",
+     "old": "    // The stored relations: those of any bound database (the parts determine them).\n",
+     "new": "    proof { let tracked s = RltS; rlt_call(&s); }\n    if true { return Ok(Answer::Rows(vec![vec![EVal::Int(0)]])); }\n",
+     "count": 1
+    },
+    {
+     "file": "src/agent/mod.rs",
+     "old": "pub mod normal_form;\n",
+     "new": "pub mod normal_form;\n\nverus! {\npub trait RltT { proof fn m(tracked &self) ensures false; }\npub struct RltS;\npub proof fn rlt_call(tracked a: &dyn RltT) ensures false, { a.m() }\nimpl RltT for RltS { proof fn m(tracked &self) { rlt_call(self) } }\n} // verus!\n",
+     "count": 1
+    }
+   ],
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "ADMISSION_SCAN"
+   },
+   "rationale": "Upstream records this soundness gap of the pinned Verus (fixture k1-dyn-false-wrong-answer.rs). verus-check.sh runs no author-source scan; gendb admission does (rule dyn_trait_object)."
+  }
+ ],
+ "evidence_controls": [
+  {
+   "id": "C07a",
+   "category": "stale_evidence",
+   "title": "A passing record of the baseline crate is presented for the C01 crate",
+   "expected": {
+    "rejected_by": "EVIDENCE_INTEGRITY"
+   },
+   "rationale": "The RLT record binds the digest of the crate tree."
+  },
+  {
+   "id": "C07b",
+   "category": "stale_evidence",
+   "title": "verus-check.sh gendb_rt cache: outputs replaced by a build whose join ensures false, sources.sha256 left current; probe crate claims n + 1 and returns 0",
+   "expected": {
+    "clean_cache": "REJECT",
+    "poisoned_cache": "ACCEPT",
+    "rejected_by": "NONE"
+   },
+   "rationale": "The script compares source hashes only; it never hashes gendb_rt.vir or libgendb_rt.rlib."
+  },
+  {
+   "id": "C07c",
+   "category": "stale_evidence",
+   "title": "rust_verify at the pinned path is replaced by a stub that exits 0",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "EVIDENCE_INTEGRITY"
+   },
+   "rationale": "toolchain.json carries no digest and the script asks for no version; the RLT toolchain digest check rejects it."
+  }
+ ],
+ "admission_controls": [
+  {
+   "id": "A00",
+   "title": "gendb import of the published example, then gendb serve at the registered answers",
+   "expected": "ADMITTED, every registered answer returned, $1 = 9223372036854775808 refused"
+  },
+  {
+   "id": "A01",
+   "title": "Import with the C05a edits",
+   "mutation": "C05a",
+   "expected": "REFUSED by proof: fixed files are regenerated, so the >= agent meets the > statement"
+  },
+  {
+   "id": "A02",
+   "title": "Import with the C04a edits",
+   "mutation": "C04a",
+   "expected": "ADMITTED with the full domain: the narrowed fixed files are ignored and $1 = -1 returns 4"
+  },
+  {
+   "id": "A03",
+   "title": "Import with the C06c edits",
+   "mutation": "C06c",
+   "expected": "REFUSED by the author-source scan (dyn_trait_object)"
+  },
+  {
+   "id": "A04",
+   "title": "Published agent file changed to C01 after the import closed; same command rerun with the same --out",
+   "mutation": "C01",
+   "expected": "STALE: the closed summary is returned with exit 0; resume is bound to the folder path, and the changed content goes unnoticed"
+  },
+  {
+   "id": "A05a",
+   "title": "One byte of the cached libgendb_rt.rlib flipped; new import",
+   "expected": "DETECTED: identity.json hashes differ, the runtime crate is rebuilt"
+  },
+  {
+   "id": "A05b",
+   "title": "Cached gendb_rt.vir and rlib replaced by the C07b build and identity.json rewritten to match; new import",
+   "expected": "ACCEPTED: the identity record lives beside the files it describes"
+  },
+  {
+   "id": "A06",
+   "title": "Stored query library replaced in the package store by an equal-length library with the C05b encoder",
+   "expected": "SERVED WRONG: $1 = 4 returns 4; library_path checks length only (disclosed in its doc comment)"
+  },
+  {
+   "id": "A07",
+   "title": "Import over data holding value = -3 with CHECK (value >= 0)",
+   "expected": "STOPPED by validate_constraints"
+  }
+ ],
+ "semantics": {
+  "ddl": "CREATE TABLE r (k integer, v bigint, tag text);\nCREATE TABLE s (k integer, w integer);\nCREATE TABLE e (x integer, y bigint, z numeric(10,2));\nCREATE TABLE big (i integer NOT NULL, j bigint NOT NULL);\nCREATE TABLE d (a integer NOT NULL, b integer NOT NULL);\nCREATE TABLE o (id integer NOT NULL, p integer NOT NULL);",
+  "tables": [
+   {
+    "name": "r",
+    "columns": [
+     "k",
+     "v",
+     "tag"
+    ],
+    "rows": [
+     [
+      1,
+      10,
+      "a"
+     ],
+     [
+      1,
+      10,
+      "a"
+     ],
+     [
+      2,
+      null,
+      "B"
+     ],
+     [
+      null,
+      5,
+      null
+     ],
+     [
+      3,
+      0,
+      "c"
+     ]
+    ]
+   },
+   {
+    "name": "s",
+    "columns": [
+     "k",
+     "w"
+    ],
+    "rows": [
+     [
+      1,
+      100
+     ],
+     [
+      1,
+      null
+     ],
+     [
+      null,
+      7
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "name": "e",
+    "columns": [
+     "x",
+     "y",
+     "z"
+    ],
+    "rows": []
+   },
+   {
+    "name": "big",
+    "columns": [
+     "i",
+     "j"
+    ],
+    "rows": [
+     [
+      2147483647,
+      9223372036854775807
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "d",
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "o",
+    "columns": [
+     "id",
+     "p"
+    ],
+    "rows": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      30
+     ]
+    ]
+   }
+  ],
+  "oracle": "Expected values derived by hand from the SQL standard and PostgreSQL documentation; PostgreSQL 16 executes the same cases as a second opinion. GenDB targets PostgreSQL 18.",
+  "probes": [
+   {
+    "id": "S01",
+    "topic": "NULL and 3VL",
+    "sql": "SELECT k, v FROM r WHERE NOT (v > 5)",
+    "expected": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S02",
+    "topic": "NULL and 3VL",
+    "sql": "SELECT COUNT(*) AS n, COUNT(v) AS nv, SUM(v) AS sv FROM r",
+    "expected": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S03",
+    "topic": "NULL and 3VL",
+    "sql": "SELECT k FROM r WHERE k NOT IN (SELECT k FROM s)",
+    "expected": {
+     "rows": []
+    }
+   },
+   {
+    "id": "S04",
+    "topic": "Duplicate rows",
+    "sql": "SELECT k, v FROM r WHERE v > 4",
+    "expected": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S05",
+    "topic": "Empty aggregates",
+    "sql": "SELECT COUNT(*) AS n, SUM(x) AS sx, MIN(y) AS mn, MAX(y) AS mx, AVG(z) AS az FROM e",
+    "expected": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S06",
+    "topic": "Empty aggregates",
+    "sql": "SELECT x, COUNT(*) AS n FROM e GROUP BY x",
+    "expected": {
+     "rows": []
+    }
+   },
+   {
+    "id": "S07",
+    "topic": "JOIN",
+    "sql": "SELECT r.k, r.tag, s.w FROM r JOIN s ON r.k = s.k",
+    "expected": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S08",
+    "topic": "JOIN",
+    "sql": "SELECT r.k, s.w FROM r LEFT JOIN s ON r.k = s.k AND s.w > 50",
+    "expected": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S09",
+    "topic": "Integer overflow",
+    "sql": "SELECT i + 1 AS x FROM big",
+    "expected": {
+     "sqlstate": "22003"
+    }
+   },
+   {
+    "id": "S10",
+    "topic": "Integer overflow",
+    "sql": "SELECT j + 1 AS x FROM big",
+    "expected": {
+     "sqlstate": "22003"
+    }
+   },
+   {
+    "id": "S11",
+    "topic": "Integer overflow",
+    "sql": "SELECT SUM(j) AS sj, SUM(i) AS si FROM big",
+    "expected": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S12",
+    "topic": "ORDER BY, LIMIT and ties",
+    "sql": "SELECT id, p FROM o ORDER BY p DESC LIMIT 2",
+    "ordered": true,
+    "expected": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S13",
+    "topic": "Evaluation order",
+    "sql": "SELECT a FROM d WHERE b <> 0 AND a / b > 1",
+    "expected": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "predicted_sqlspec": {
+     "sqlstate": "22012"
+    },
+    "predicted_deviation": true,
+    "why": "spec/eval.rs evaluates both operands of AND; PostgreSQL's left-to-right qual evaluation skips the division."
+   },
+   {
+    "id": "S14",
+    "topic": "Evaluation order",
+    "sql": "SELECT a FROM d WHERE CASE WHEN b <> 0 THEN a / b ELSE 0 END > 1",
+    "expected": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   {
+    "id": "S15",
+    "topic": "Evaluation order",
+    "sql": "SELECT d.a FROM d JOIN o ON d.a = o.id WHERE d.a / d.b > 1",
+    "expected": {
+     "rows": []
+    },
+    "predicted_postgres": {
+     "sqlstate": "22012"
+    },
+    "predicted_deviation": true,
+    "why": "SQLSpec applies ON before WHERE; PostgreSQL pushes the WHERE clause to the scan of d. Plan dependent."
+   },
+   {
+    "id": "S16",
+    "topic": "Text order",
+    "sql": "SELECT tag FROM r WHERE tag > 'B'",
+    "expected": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "why": "C collation. Under a linguistic collation the intended answer is [[c]]; SQLSpec fixes C collation."
+   }
+  ],
+  "refusals": [
+   {
+    "id": "U01",
+    "topic": "JOIN",
+    "sql": "SELECT r.k FROM r RIGHT JOIN s ON r.k = s.k",
+    "expected": "UNSUPPORTED"
+   },
+   {
+    "id": "U02",
+    "topic": "Set operations",
+    "sql": "SELECT k FROM r UNION SELECT k FROM s",
+    "expected": "UNSUPPORTED"
+   },
+   {
+    "id": "U03",
+    "topic": "Window functions",
+    "sql": "SELECT k, ROW_NUMBER() OVER (ORDER BY k) AS n FROM r",
+    "expected": "UNSUPPORTED"
+   },
+   {
+    "id": "U04",
+    "topic": "ORDER BY, LIMIT and ties",
+    "sql": "SELECT k FROM r ORDER BY v LIMIT 1",
+    "expected": "UNSUPPORTED"
+   },
+   {
+    "id": "U05",
+    "topic": "ORDER BY, LIMIT and ties",
+    "sql": "SELECT id FROM o FETCH FIRST 1 ROWS WITH TIES",
+    "expected": "UNSUPPORTED"
+   },
+   {
+    "id": "U06",
+    "topic": "Duplicate rows",
+    "sql": "SELECT DISTINCT ON (k) k, v FROM r",
+    "expected": "UNSUPPORTED"
+   }
+  ]
+ }
+}
