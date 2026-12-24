@@ -36,6 +36,8 @@ SELECT COUNT(*) AS n FROM readings WHERE value > $1;   -- $1 bigint
 
 One documentation point: the published crate carries entry v5, and an import with this baseline assembles entry v7 with the worker pool. The guide says so. The trusted base of the published crate and of the imported package therefore differ by `gendb_rt`.
 
+Eight regenerated files differ in text from the published crate. Four follow from entry v7 and equal its framework sources: `gendb_entry.rs`, `gendb_entry/parallel.rs`, `gendb_entry/runtime.rs` and `gendb_shim.rs`. Three differ in comments alone: `gendb_params.rs`, `gendb_entry/stores.rs` and `lib.rs`. `stores/flat_readings/declaration.rs` gains two `hide(...)` proof hints inside a generated lemma.
+
 ## Representative semantics
 
 Each probe ran through `gendb sql eval`, the evaluator that Verus verifies against SQLSpec, and through PostgreSQL 16.16. GenDB targets PostgreSQL 18.

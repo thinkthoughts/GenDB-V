@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U02/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "set operations are outside the fragment",
+    "path": "query",
+    "reason": "set_operation",
+    "sql": "SELECT k FROM r UNION SELECT k FROM s"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U02.sql",
+  "status": "refused"
+}

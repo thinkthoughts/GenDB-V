@@ -1,0 +1,29 @@
+{
+  "author_dispatches": 0,
+  "author_inspections": 0,
+  "machine_ns": 382261858,
+  "persistent_builds": 0,
+  "queries": [
+    {
+      "arguments_requested": [
+        "9223372036854775808"
+      ],
+      "part_access": {
+        "drop_cached_pages": false,
+        "read_advice": "normal"
+      },
+      "reason": "host refused the arguments: invalid_parameter_value: $1: \"9223372036854775808\" as bigint: outside the type's range",
+      "sql": "SELECT COUNT(*) AS n FROM readings WHERE value > $1;\n",
+      "statement_key": "1e10f795ea9cb3a974ec8ed7aab8a355f4f273f7d71ab833035a60536b5b923a",
+      "status": "unsupported",
+      "workers": 1
+    }
+  ],
+  "queue_ns": 126112,
+  "reference_comparisons": 0,
+  "reported_cost_usd": "0",
+  "source_version": "lifecycle-v2-27948-1798094056859604280-0",
+  "status": "unsupported",
+  "storage_policy": "fixed_flat",
+  "synthesis_disabled": true
+}

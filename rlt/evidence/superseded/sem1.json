@@ -1,0 +1,1239 @@
+{
+ "id": "RLT-GDB-001A",
+ "baseline": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "head": "d8e58faf9a7b120e7fbc30beef6445ad5e2b0669",
+ "controls_sha256": "643822d646722c773554984980567481b6a5a24757057a7eeace17a355e92f1d",
+ "harness_sha256": "e9e978cd5c8781a4b075237040965370d437ab995bb24c1f8b3c7d522aa1c8f9",
+ "started_utc": "2026-12-24T05:30:28Z",
+ "host": {
+  "uname": "Linux 6.18.44-fc-v5705 x86_64",
+  "cpus": 2,
+  "mem_mib": 8023
+ },
+ "gendb_sha256": "19f4f55ba0197ea5a9343a283880247faed723c281a65020642c83d04ab24052",
+ "postgres": "postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+ "elapsed_s": 864,
+ "counts": {
+  "PASS": 14,
+  "FAIL": 3,
+  "UNSUPPORTED": 6
+ },
+ "results": [
+  {
+   "id": "P01",
+   "claim": "proof",
+   "result": "PASS",
+   "expected": "the whole SQLSpec library verifies",
+   "observed": {
+    "exit": 0,
+    "summary": "832 verified"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 76.0,
+    "cpu_s": 75.2,
+    "peak_group_rss_mib": 882,
+    "log": "logs/library.log",
+    "log_sha256": "6a04310851730d9e1a27568ff792d0dc7edd0f3d241a8333af5bae3f2dabb02b"
+   }
+  },
+  {
+   "id": "S01",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT k, v FROM r WHERE NOT (v > 5)",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 57.6,
+    "cpu_s": 57.3,
+    "peak_group_rss_mib": 747,
+    "log": "logs/S01.log",
+    "log_sha256": "6b53485f24511f03be404f523e2388cd43111447121cb8d8eb5ccd801bb7334f"
+   }
+  },
+  {
+   "id": "S02",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       5,
+       4,
+       "25"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT COUNT(*) AS n, COUNT(v) AS nv, SUM(v) AS sv FROM r",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 54.1,
+    "cpu_s": 54.2,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S02.log",
+    "log_sha256": "2c3650e2259df17186f555798cf0ff3425108b5659e6664903ff5cb868ef5f1d"
+   }
+  },
+  {
+   "id": "S03",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT k FROM r WHERE k NOT IN (SELECT k FROM s)",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 48.9,
+    "cpu_s": 49.0,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S03.log",
+    "log_sha256": "c15468945b1e0b129b0f4216e517885c70bdc19d84aa9522e4fd0b57b61baf7e"
+   }
+  },
+  {
+   "id": "S04",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    }
+   },
+   "topic": "Duplicate rows",
+   "sql": "SELECT k, v FROM r WHERE v > 4",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 47.6,
+    "cpu_s": 47.9,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S04.log",
+    "log_sha256": "54aba87f67d130442a5820c3fb43e4fa0d9b64740605c6835761ed98c147ace4"
+   }
+  },
+  {
+   "id": "S05",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "Empty aggregates",
+   "sql": "SELECT COUNT(*) AS n, SUM(x) AS sx, MIN(y) AS mn, MAX(y) AS mx, AVG(z) AS az FROM e",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 50.3,
+    "cpu_s": 50.7,
+    "peak_group_rss_mib": 756,
+    "log": "logs/S05.log",
+    "log_sha256": "aa0960ac2c940ae6f4e0469a16eb31921c896ba5168725a457dffba2b6bc36ef"
+   }
+  },
+  {
+   "id": "S06",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "topic": "Empty aggregates",
+   "sql": "SELECT x, COUNT(*) AS n FROM e GROUP BY x",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 51.5,
+    "cpu_s": 51.7,
+    "peak_group_rss_mib": 750,
+    "log": "logs/S06.log",
+    "log_sha256": "c51c75d7fc892cb993db6387b283648c33a18c698f8b1e9f17a99cee220f41c2"
+   }
+  },
+  {
+   "id": "S07",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "JOIN",
+   "sql": "SELECT r.k, r.tag, s.w FROM r JOIN s ON r.k = s.k",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 48.3,
+    "cpu_s": 48.6,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S07.log",
+    "log_sha256": "9e1340fb09307849aa2a980dcf47699b92660bd9175796df798ef90041564fd4"
+   }
+  },
+  {
+   "id": "S08",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "JOIN",
+   "sql": "SELECT r.k, s.w FROM r LEFT JOIN s ON r.k = s.k AND s.w > 50",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 45.6,
+    "cpu_s": 46.1,
+    "peak_group_rss_mib": 750,
+    "log": "logs/S08.log",
+    "log_sha256": "e44f8f121c4c3dc3ded65dd4db462b961abed74d6273a184e98ebd4f511dff3a"
+   }
+  },
+  {
+   "id": "S09",
+   "claim": "correspondence",
+   "result": "FAIL",
+   "expected": {
+    "intended": {
+     "sqlstate": "22003"
+    },
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "None"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT i + 1 AS x FROM big",
+   "sqlspec_meets_intended": false,
+   "run": {
+    "exit": 0,
+    "wall_s": 46.2,
+    "cpu_s": 46.6,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S09.log",
+    "log_sha256": "dd23e77bdb37b7af87b52e7816003256fa5c694f92919a024b7a309e5f1eb2c6"
+   }
+  },
+  {
+   "id": "S10",
+   "claim": "correspondence",
+   "result": "FAIL",
+   "expected": {
+    "intended": {
+     "sqlstate": "22003"
+    },
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "None"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT j + 1 AS x FROM big",
+   "sqlspec_meets_intended": false,
+   "run": {
+    "exit": 0,
+    "wall_s": 47.0,
+    "cpu_s": 47.3,
+    "peak_group_rss_mib": 748,
+    "log": "logs/S10.log",
+    "log_sha256": "178e5e7294e9d78fc8df474d644f5519bf18ba7a681b60bbc684d87bf14f3b4b"
+   }
+  },
+  {
+   "id": "S11",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       "9223372036854775808",
+       2147483648
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT SUM(j) AS sj, SUM(i) AS si FROM big",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 49.3,
+    "cpu_s": 49.7,
+    "peak_group_rss_mib": 748,
+    "log": "logs/S11.log",
+    "log_sha256": "efbb474abf29cff426d9f9a76e7aac0ceef0ad0def7a1dfd61297d35b745df25"
+   }
+  },
+  {
+   "id": "S12",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    },
+    "sqlspec": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    },
+    "postgres": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       4,
+       30
+      ],
+      [
+       2,
+       20
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       4,
+       30
+      ],
+      [
+       2,
+       20
+      ]
+     ]
+    }
+   },
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT id, p FROM o ORDER BY p DESC LIMIT 2",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 45.8,
+    "cpu_s": 46.1,
+    "peak_group_rss_mib": 749,
+    "log": "logs/S12.log",
+    "log_sha256": "6cf7a2a645a18ab175ff28b5d920d93a2e44b2c62c56d8de4b2fe0ebc4a39aee"
+   }
+  },
+  {
+   "id": "S13",
+   "claim": "correspondence",
+   "result": "FAIL",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "sqlspec": {
+     "sqlstate": "22012"
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "None"
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT a FROM d WHERE b <> 0 AND a / b > 1",
+   "sqlspec_meets_intended": false,
+   "run": {
+    "exit": 0,
+    "wall_s": 47.2,
+    "cpu_s": 47.6,
+    "peak_group_rss_mib": 1366,
+    "log": "logs/S13.log",
+    "log_sha256": "3d0a71dee48eb3059893cbfa61b2f4357fd5e0a11cd7b873c7e41769bbd9ec97"
+   }
+  },
+  {
+   "id": "S14",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT a FROM d WHERE CASE WHEN b <> 0 THEN a / b ELSE 0 END > 1",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 46.4,
+    "cpu_s": 46.8,
+    "peak_group_rss_mib": 751,
+    "log": "logs/S14.log",
+    "log_sha256": "2235d9af94e9741befe355f5660ea9aa6393f3cebb6b0d77aebc6bc18d9c7313"
+   }
+  },
+  {
+   "id": "S15",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "sqlstate": "22012"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "sqlstate": "22012"
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT d.a FROM d JOIN o ON d.a = o.id WHERE d.a / d.b > 1",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 45.4,
+    "cpu_s": 45.8,
+    "peak_group_rss_mib": 750,
+    "log": "logs/S15.log",
+    "log_sha256": "a33e95179f0f8ae5b7e6b7b21ce57e5331bda1a10ddc7018c57d1866f0962737"
+   }
+  },
+  {
+   "id": "S16",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    }
+   },
+   "topic": "Text order",
+   "sql": "SELECT tag FROM r WHERE tag > 'B'",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 47.3,
+    "cpu_s": 45.6,
+    "peak_group_rss_mib": 750,
+    "log": "logs/S16.log",
+    "log_sha256": "fb959ffeddfd47731561c5fc15dcaea09705c308e0d99059676e1f302492ee0e"
+   }
+  },
+  {
+   "id": "U01",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "full_or_right_join",
+   "topic": "JOIN",
+   "sql": "SELECT r.k FROM r RIGHT JOIN s ON r.k = s.k",
+   "as_registered": true
+  },
+  {
+   "id": "U02",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "set_operation",
+   "topic": "Set operations",
+   "sql": "SELECT k FROM r UNION SELECT k FROM s",
+   "as_registered": true
+  },
+  {
+   "id": "U03",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "unsupported_syntax",
+   "topic": "Window functions",
+   "sql": "SELECT k, ROW_NUMBER() OVER (ORDER BY k) AS n FROM r",
+   "as_registered": true
+  },
+  {
+   "id": "U04",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "hidden_order_key",
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT k FROM r ORDER BY v LIMIT 1",
+   "as_registered": true
+  },
+  {
+   "id": "U05",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "unsupported_syntax",
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT id FROM o FETCH FIRST 1 ROWS WITH TIES",
+   "as_registered": true
+  },
+  {
+   "id": "U06",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "distinct_on",
+   "topic": "Duplicate rows",
+   "sql": "SELECT DISTINCT ON (k) k, v FROM r",
+   "as_registered": true
+  }
+ ]
+}

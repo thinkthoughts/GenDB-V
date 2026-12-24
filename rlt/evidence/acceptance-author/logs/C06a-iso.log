@@ -1,0 +1,8 @@
+error: assume/admit not allowed with --no-cheating
+  --> /tmp/rlt-gdb-jp8b8zz9/C06a-iso/src/agent/mod.rs:94:13
+   |
+94 |     proof { assume(false); }
+   |             ^^^^^^
+
+error: aborting due to 1 previous error
+

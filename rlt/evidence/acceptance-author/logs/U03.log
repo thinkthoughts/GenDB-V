@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U03/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "Window is outside the fragment",
+    "path": "query/select/n",
+    "reason": "unsupported_syntax",
+    "sql": "ROW_NUMBER() OVER (ORDER BY k)"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U03.sql",
+  "status": "refused"
+}

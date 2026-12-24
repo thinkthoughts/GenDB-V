@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U04/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "ORDER BY key is not an output column",
+    "path": "query/order",
+    "reason": "hidden_order_key",
+    "sql": "v"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U04.sql",
+  "status": "refused"
+}

@@ -1,0 +1,14 @@
+verus-check.sh: building the runtime crate gendb_rt in /tmp/rlt-gdb-jp8b8zz9/rt/gendb_rt-verus-check-0.2026.09.13.671956e
+verification results:: 2 verified, 0 errors
+error: postcondition not satisfied
+  --> /tmp/rlt-gdb-jp8b8zz9/probe/src/gendb_entry/parallel.rs:6:13
+   |
+ 6 |     ensures r == n + 1,
+   |             ^^^^^^^^^^ failed this postcondition
+...
+10 |     r
+   |     - at the end of the function body
+
+verification results:: 0 verified, 1 errors
+error: aborting due to 1 previous error
+

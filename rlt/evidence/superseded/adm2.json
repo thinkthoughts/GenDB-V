@@ -1,0 +1,255 @@
+{
+ "id": "RLT-GDB-001A",
+ "baseline": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "head": "d8e58faf9a7b120e7fbc30beef6445ad5e2b0669",
+ "controls_sha256": "643822d646722c773554984980567481b6a5a24757057a7eeace17a355e92f1d",
+ "harness_sha256": "79cfdb3fe63ad4cb61a9abaac7dab0a9152aa2e10e32ad0dbafd4cc76551004c",
+ "started_utc": "2026-12-24T05:51:26Z",
+ "host": {
+  "uname": "Linux 6.18.44-fc-v5705 x86_64",
+  "cpus": 2,
+  "mem_mib": 8023
+ },
+ "gendb_sha256": "19f4f55ba0197ea5a9343a283880247faed723c281a65020642c83d04ab24052",
+ "elapsed_s": 984,
+ "counts": {
+  "PASS": 10
+ },
+ "results": [
+  {
+   "id": "A00",
+   "claim": "execution",
+   "result": "PASS",
+   "expected": "ADMITTED, every registered answer returned, $1 = 9223372036854775808 refused",
+   "observed": {
+    "answers": {
+     "4": [
+      [
+       3
+      ]
+     ],
+     "5": [
+      [
+       1
+      ]
+     ],
+     "9": [
+      [
+       0
+      ]
+     ],
+     "0": [
+      [
+       3
+      ]
+     ],
+     "-1": [
+      [
+       4
+      ]
+     ],
+     "9223372036854775807": [
+      [
+       0
+      ]
+     ],
+     "-9223372036854775808": [
+      [
+       4
+      ]
+     ]
+    },
+    "2^63": "refused"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 126.1,
+    "cpu_s": 209.8,
+    "peak_group_rss_mib": 2807,
+    "log": "logs/A00-import.log",
+    "log_sha256": "c32baff6c95ab27034e7878fadf42ed9d6e27a83fd62084bc26a0e27db09a73d"
+   }
+  },
+  {
+   "id": "K02",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": "regeneration from SQL gives the published query.rs; agent files unchanged",
+   "observed": {
+    "entry": "gendb-verus-entry-v7",
+    "worker_pool": true,
+    "query_rs_equals_published": true,
+    "agent_equals_published": true,
+    "files_differing_from_published": [
+     "gendb_entry.rs",
+     "gendb_entry/parallel.rs",
+     "gendb_entry/runtime.rs",
+     "gendb_entry/stores.rs",
+     "gendb_params.rs",
+     "gendb_shim.rs",
+     "lib.rs",
+     "stores/flat_readings/declaration.rs"
+    ]
+   }
+  },
+  {
+   "id": "A01",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "REFUSED by proof: fixed files are regenerated, so the >= agent meets the > statement",
+   "observed": {
+    "admitted": false,
+    "reason": "proof_failure"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 116.1,
+    "cpu_s": 197.5,
+    "peak_group_rss_mib": 2754,
+    "log": "logs/A01-import.log",
+    "log_sha256": "47e83e13939fd539d3751a8b24f309d22f2ed372e0cdf267e89f2a2e68b7b98a"
+   }
+  },
+  {
+   "id": "A02",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "ADMITTED with the full domain: the narrowed fixed files are ignored and $1 = -1 returns 4",
+   "observed": {
+    "admitted": true,
+    "$1=-1": [
+     [
+      4
+     ]
+    ]
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 117.9,
+    "cpu_s": 198.1,
+    "peak_group_rss_mib": 2778,
+    "log": "logs/A02-import.log",
+    "log_sha256": "58f7881abe87b03ce3174d8d600d476f5a60b51e0a149676ac0396a0e31ef3d4"
+   }
+  },
+  {
+   "id": "A03",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "REFUSED by the author-source scan (dyn_trait_object)",
+   "observed": {
+    "admitted": false,
+    "reason": "dyn_trait_object"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 77.7,
+    "cpu_s": 130.1,
+    "peak_group_rss_mib": 2784,
+    "log": "logs/A03-import.log",
+    "log_sha256": "734daaa6bee85e1e8f07ca9aefdbb4a3bfbffb544f201c3d0fe17cf931472849"
+   }
+  },
+  {
+   "id": "A04",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "STALE: the closed summary is returned with exit 0; resume is bound to the folder path, and the changed content goes unnoticed",
+   "observed": {
+    "rerun_exit": 0,
+    "rerun_wall_s": 0.4,
+    "rerun_reports": "other",
+    "fresh_import_admitted": false
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.4,
+    "cpu_s": 0.4,
+    "peak_group_rss_mib": 54,
+    "log": "logs/A04-import.log",
+    "log_sha256": "c487a221b3e5f7917281921b6674b4c4d52fafdb4fc1b389b060e7b34f7c589b"
+   }
+  },
+  {
+   "id": "A05a",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "DETECTED: identity.json hashes differ, the runtime crate is rebuilt",
+   "observed": {
+    "rebuilt": true,
+    "same_bytes_as_first_build": true,
+    "admitted": true
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 121.7,
+    "cpu_s": 204.1,
+    "peak_group_rss_mib": 2723,
+    "log": "logs/A05a-import.log",
+    "log_sha256": "a47218915cb0cb130e240acb470783230981f9f84b031810338f37232f63aa9d"
+   }
+  },
+  {
+   "id": "A05b",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "ACCEPTED: the identity record lives beside the files it describes",
+   "observed": {
+    "poisoned_cache_kept": true,
+    "admitted": true
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 120.2,
+    "cpu_s": 201.9,
+    "peak_group_rss_mib": 2678,
+    "log": "logs/A05b-import.log",
+    "log_sha256": "74ee83e0778c066259c8a8f20f19393896b4db0cb7340d66a51dd34f4d2b626e"
+   }
+  },
+  {
+   "id": "A06",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "SERVED WRONG: $1 = 4 returns 4; library_path checks length only (disclosed in its doc comment)",
+   "observed": {
+    "$1=4": [
+     [
+      4
+     ]
+    ],
+    "exit": 0,
+    "swapped": [
+     "library/objects/4ea9f8d80e10518b34a0c8aa677ba1c5a291bdd28a3be24bfa3d13703d3bab5e"
+    ],
+    "mutant_bytes": 4578408
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.4,
+    "cpu_s": 0.4,
+    "peak_group_rss_mib": 63,
+    "log": "logs/A06-serve.log",
+    "log_sha256": "1dac37faeebb496bb718cf04de9af3070d3641fd611fbfc243f5b32939fd9201"
+   }
+  },
+  {
+   "id": "A07",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "STOPPED by validate_constraints",
+   "observed": {
+    "exit": 1,
+    "names_constraint": true
+   },
+   "run": {
+    "exit": 1,
+    "wall_s": 1.0,
+    "cpu_s": 1.0,
+    "peak_group_rss_mib": 64,
+    "log": "logs/A07-import.log",
+    "log_sha256": "e1725f44314514069a726cd199e666575f3d8797ee7c95f3d2bb1c1b9b4094e7"
+   }
+  }
+ ]
+}

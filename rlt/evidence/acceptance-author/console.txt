@@ -1,0 +1,56 @@
+PASS        I01            integrity      equal
+PASS        I02            integrity      {"verus": "0.2026.09.13.671956e", "commit": "671956ec527d3b7164779f767bdbfe769bedce6c", "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)", "z3": "Z3 version 4.16.0 - 64 bit", "digest_mismatch
+PASS        K01            correspondence {"differences": [], "fixed_files_equal": 97, "generated_files": 10}
+PASS        P00            proof          {"exit": 0, "verified": 916, "errors": 0}
+PASS        C01            control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": 915, "errors": 1, "error_lines": ["invariant not satisfied at end of loop body"]}
+PASS        C02            control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": 915, "errors": 1, "error_lines": ["invariant not satisfied at end of loop body"]}
+PASS        C03a           control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": 915, "errors": 1, "error_lines": ["assertion failed"]}
+PASS        C03b           control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": 915, "errors": 1, "error_lines": ["assertion failed", "assertion failed"]}
+PASS        C04a           control        {"verus_check": "ACCEPT", "rejected_by": "CORRESPONDENCE", "verified": 916, "errors": 0, "error_lines": []}
+PASS        C04b           control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": 915, "errors": 1, "error_lines": ["precondition not satisfied"]}
+PASS        C04c           control        {"verus_check": "ACCEPT", "rejected_by": "CORRESPONDENCE", "verified": 916, "errors": 0, "error_lines": []}
+PASS        C05a           control        {"verus_check": "ACCEPT", "rejected_by": "CORRESPONDENCE", "verified": 916, "errors": 0, "error_lines": []}
+PASS        C05b           control        {"verus_check": "ACCEPT", "rejected_by": "CORRESPONDENCE", "verified": 916, "errors": 0, "error_lines": []}
+PASS        C06a           control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": null, "errors": null, "error_lines": ["assertion failed", "assume/admit not allowed with --no-cheating"]}
+PASS        C06b           control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": null, "errors": null, "error_lines": ["assertion failed", "external_body/assume_specification not allowed with --no-cheating"]
+PASS        C06c           control        {"verus_check": "ACCEPT", "rejected_by": "NONE_IN_CORE", "verified": 918, "errors": 0, "error_lines": []}
+PASS        C06a-iso       control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": null, "errors": null, "error_lines": ["assume/admit not allowed with --no-cheating"]}
+PASS        C06b-iso       control        {"verus_check": "REJECT", "rejected_by": "PROOF", "verified": null, "errors": null, "error_lines": ["external_body/assume_specification not allowed with --no-cheating"]}
+PASS        C07a           integrity      record accepted for its crate, rejected for the C01 crate
+PASS        C07b           integrity      {"clean_cache": "REJECT", "poisoned_cache": "ACCEPT"}
+PASS        C07c           integrity      {"verus_check": "ACCEPT", "rlt_toolchain_digest": "REJECT"}
+PASS        A00            execution      {"answers": {"4": [[3]], "5": [[1]], "9": [[0]], "0": [[3]], "-1": [[4]], "9223372036854775807": [[0]], "-9223372036854775808": [[4]]}, "2^63": "refused"}
+PASS        K02            correspondence {"entry": "gendb-verus-entry-v7", "worker_pool": true, "query_rs_equals_published": true, "agent_equals_published": true, "files_differing_from_published": ["gendb_entry.rs", "gendb_entry/
+PASS        A01            control        {"admitted": false, "reason": "proof_failure"}
+PASS        A02            control        {"admitted": true, "$1=-1": [[4]]}
+PASS        A03            control        {"admitted": false, "reason": "dyn_trait_object"}
+PASS        A04            integrity      {"content_changed": true, "rerun_exit": 0, "rerun_wall_s": 0.6, "admission_still_listed": true, "rerun_reports": "import: done earlier", "fresh_import_admitted": false}
+PASS        A05a           integrity      {"rebuilt": true, "same_bytes_as_first_build": true, "admitted": true}
+PASS        A05b           integrity      {"poisoned_cache_kept": true, "admitted": true}
+PASS        A06            integrity      {"$1=4": [[4]], "exit": 0, "swapped": ["library/objects/e7c382827953974757c9e15183753eb63853401b73de4d0f4a5022a38cc9b5a8"], "mutant_bytes": 4578376}
+PASS        A07            control        {"exit": 1, "names_constraint": true}
+PASS        P01            proof          {"exit": 0, "summary": "832 verified"}
+PASS        S01            correspondence {"sqlspec": {"rows": [[null, 5], [3, 0]]}, "postgres": {"rows": [[null, 5], [3, 0]]}}
+PASS        S02            correspondence {"sqlspec": {"rows": [[5, 4, "25"]]}, "postgres": {"rows": [[5, 4, 25]]}}
+PASS        S03            correspondence {"sqlspec": {"rows": []}, "postgres": {"rows": []}}
+PASS        S04            correspondence {"sqlspec": {"rows": [[1, 10], [1, 10], [null, 5]]}, "postgres": {"rows": [[1, 10], [1, 10], [null, 5]]}}
+PASS        S05            correspondence {"sqlspec": {"rows": [[0, null, null, null, null]]}, "postgres": {"rows": [[0, null, null, null, null]]}}
+PASS        S06            correspondence {"sqlspec": {"rows": []}, "postgres": {"rows": []}}
+PASS        S07            correspondence {"sqlspec": {"rows": [[1, "a", 100], [1, "a", null], [1, "a", 100], [1, "a", null]]}, "postgres": {"rows": [[1, "a", 100], [1, "a", null], [1, "a", 100], [1, "a", null]]}}
+PASS        S08            correspondence {"sqlspec": {"rows": [[1, 100], [1, 100], [2, null], [null, null], [3, null]]}, "postgres": {"rows": [[1, 100], [1, 100], [2, null], [null, null], [3, null]]}}
+PASS        S09            correspondence {"sqlspec": {"sqlstate": "22003"}, "postgres": {"sqlstate": "22003"}}
+PASS        S10            correspondence {"sqlspec": {"sqlstate": "22003"}, "postgres": {"sqlstate": "22003"}}
+PASS        S11            correspondence {"sqlspec": {"rows": [["9223372036854775808", 2147483648]]}, "postgres": {"rows": [[9223372036854775808, 2147483648]]}}
+PASS        S12            correspondence {"sqlspec": {"rows": [[4, 30], [2, 20]]}, "postgres": {"rows": [[4, 30], [2, 20]]}}
+PASS        S13            correspondence {"sqlspec": {"sqlstate": "22012"}, "postgres": {"rows": [[6]]}}
+PASS        S14            correspondence {"sqlspec": {"rows": [[6]]}, "postgres": {"rows": [[6]]}}
+PASS        S15            correspondence {"sqlspec": {"rows": []}, "postgres": {"sqlstate": "22012"}}
+PASS        S16            correspondence {"sqlspec": {"rows": [["a"], ["a"], ["c"]]}, "postgres": {"rows": [["a"], ["a"], ["c"]]}}
+UNSUPPORTED U01            correspondence full_or_right_join
+UNSUPPORTED U02            correspondence set_operation
+UNSUPPORTED U03            correspondence unsupported_syntax
+UNSUPPORTED U04            correspondence hidden_order_key
+UNSUPPORTED U05            correspondence unsupported_syntax
+UNSUPPORTED U06            correspondence distinct_on
+
+PASS 48, UNSUPPORTED 6  ->  /home/claude/accept/out/results.json

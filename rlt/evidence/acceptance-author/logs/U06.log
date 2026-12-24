@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U06/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "SELECT DISTINCT ON",
+    "path": "query",
+    "reason": "distinct_on",
+    "sql": "SELECT DISTINCT ON (k) k, v FROM r"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U06.sql",
+  "status": "refused"
+}

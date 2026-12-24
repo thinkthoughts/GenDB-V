@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U05/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "Fetch with 'direction' is outside the fragment",
+    "path": "query",
+    "reason": "unsupported_syntax",
+    "sql": "FETCH FIRST 1 ROWS WITH TIES"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U05.sql",
+  "status": "refused"
+}

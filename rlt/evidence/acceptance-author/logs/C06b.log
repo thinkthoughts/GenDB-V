@@ -1,0 +1,34 @@
+note: recommendation not met
+  --> /tmp/rlt-gdb-jp8b8zz9/C06b/src/agent/mod.rs:64:43
+   |
+64 |             forall|j: int| 0 <= j < n ==> #[trigger] xs[0 + j][0] == (Val::Int(values@[j] as int)),
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> seq.rs:972:12
+   |
+   = note: recommendation not met
+
+note: recommendation not met
+  --> /tmp/rlt-gdb-jp8b8zz9/C06b/src/agent/mod.rs:73:20
+   |
+73 |             assert(xs[0 + i as int][0] == Val::Int(values@[i as int] as int));
+   |                    ^^^^^^^^^^^^^^^^^^^
+   |
+  --> seq.rs:972:12
+   |
+   = note: recommendation not met
+
+error: assertion failed
+  --> /tmp/rlt-gdb-jp8b8zz9/C06b/src/agent/mod.rs:93:24
+   |
+93 |                 assert(out@[0]@.map_values(|v: EVal| v@) =~= seq![Val::Int(count as int)]);
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed
+
+error: external_body/assume_specification not allowed with --no-cheating
+  --> /tmp/rlt-gdb-jp8b8zz9/C06b/src/agent/mod.rs:29:1
+   |
+29 | pub proof fn rlt_false() ensures false, {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+

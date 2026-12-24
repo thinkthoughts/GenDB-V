@@ -1,0 +1,90 @@
+{
+  "author_dispatches": 0,
+  "author_inspections": 0,
+  "machine_ns": 379572195,
+  "persistent_builds": 0,
+  "queries": [
+    {
+      "abi": 4,
+      "admission": "d1466168044a07576d166b6b74b97f662f8344cc4c34b4c8f860a92efc6c8df4",
+      "answer": {
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "status": "ok"
+      },
+      "argument_texts": [
+        "-1"
+      ],
+      "arguments": [
+        {
+          "int": -1
+        }
+      ],
+      "arguments_requested": [
+        "-1"
+      ],
+      "build": "6341e85b8dd55330f3ccee144d6c2eb2ebc795b958b479a41bca51863334be12",
+      "claim": "b54ff2f603b3d9c7afffcf7feb56a7f894967b8726149412fa4b2b35883f4f2d",
+      "columns": [
+        "n"
+      ],
+      "dispatch": {
+        "joined": 0,
+        "spawned": 0
+      },
+      "integrity_constraints": {
+        "basis": "the package's claim assumes exactly the request's declared constraints (user declared; tested once on the source data with DuckDB when loaded through a workload folder, not proved)",
+        "constraints_digest": "86a5618ada221b741fa23cbcd8d587ca243195aa41be9cd376570db974493325",
+        "package": "assumed"
+      },
+      "package": "6212e90c87146d4beb2c0badc57bdc5e6a1d36e7f0fc316fd7296da2f6f3d3c0",
+      "part_access": {
+        "drop_cached_pages": false,
+        "read_advice": "normal"
+      },
+      "process_io": {
+        "read_bytes": 0
+      },
+      "route": "stored_data_v4",
+      "sql": "SELECT COUNT(*) AS n FROM readings WHERE value > $1;\n",
+      "statement": "7010949df7c489a316b09204621ef09c94db2b121bf8ab1c4d04256d065ec1fb",
+      "statement_key": "1e10f795ea9cb3a974ec8ed7aab8a355f4f273f7d71ab833035a60536b5b923a",
+      "status": "executed",
+      "storage_assets": [
+        {
+          "asset": "3d95c653d970978ffad2cf83c968f03c49eb3d5fecd15b8656c9592c12d56821",
+          "package": "32de5b613cccb7ed0f53155dfc3d185ecce3d5772123eb9e7848f107a81f7062",
+          "storage": "flat_readings"
+        }
+      ],
+      "storage_requests": [
+        {
+          "bytes": 32,
+          "elements": 4,
+          "requests": 1,
+          "use_index": 0
+        }
+      ],
+      "storage_uses": [
+        {
+          "name": "flat_readings",
+          "parts": 1,
+          "storage_bytes": 32
+        }
+      ],
+      "tier": "verus_package",
+      "wall_ns": 8702,
+      "workers": 1
+    }
+  ],
+  "queue_ns": 96431,
+  "reference_comparisons": 0,
+  "reported_cost_usd": "0",
+  "source_version": "lifecycle-v2-31421-1798094360618941061-0",
+  "status": "executed",
+  "storage_policy": "fixed_flat",
+  "synthesis_disabled": true
+}

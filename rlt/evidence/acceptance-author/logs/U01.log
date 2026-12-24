@@ -1,0 +1,16 @@
+{
+  "ast": "/tmp/rlt-sem-h1yspqqd/out-U01/ast.json",
+  "dialect": "postgres",
+  "kind": "gendb-sql-translate",
+  "label": null,
+  "query_file": null,
+  "refusal": {
+    "detail": "RIGHT JOIN",
+    "path": "query/from",
+    "reason": "full_or_right_join",
+    "sql": "RIGHT JOIN s ON r.k = s.k"
+  },
+  "schema": "/tmp/rlt-sem-h1yspqqd/schema.sql",
+  "sql": "/tmp/rlt-sem-h1yspqqd/U01.sql",
+  "status": "refused"
+}

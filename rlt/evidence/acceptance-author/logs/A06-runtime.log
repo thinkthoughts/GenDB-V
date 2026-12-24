@@ -1,0 +1,40 @@
+gendb run: data
+gendb run: constraints/tiny
+gendb run: prepare
+gendb run: import
+preflight: preparing 1 statements, 1 at a time (max_concurrent_preparations)
+preflight /tmp/rlt-adm-ynfgmxps/wA06/steps/import/queries/query-0000: formal_proofs statement check in 48.3 s (no evaluators, tiny cases or references)
+preflight: every statement session opened or refused in 48.3 s
+import: 1 query sessions, 1 at a time (max_concurrent_queries)
+{
+  "import": "/tmp/rlt-adm-ynfgmxps/wA06/logs/import.json",
+  "next": "gendb serve /tmp/rlt-adm-ynfgmxps/workload --out /tmp/rlt-adm-ynfgmxps/wA06",
+  "steps": {
+    "constraints/tiny": {
+      "exit": 0,
+      "finished_unix_ms": 1798095021378,
+      "record": "/tmp/rlt-adm-ynfgmxps/wA06/constraints/tiny.json"
+    },
+    "data": {
+      "exit": 0,
+      "finished_unix_ms": 1798095020580,
+      "record": null
+    },
+    "import": {
+      "exit": 0,
+      "finished_unix_ms": 1798095159852,
+      "record": "/tmp/rlt-adm-ynfgmxps/wA06/logs/import.json"
+    },
+    "prepare": {
+      "exit": 0,
+      "finished_unix_ms": 1798095065536,
+      "record": "/tmp/rlt-adm-ynfgmxps/wA06/logs/prepare.json"
+    },
+    "requests": {
+      "exit": 0,
+      "finished_unix_ms": 1798095021379,
+      "record": "/tmp/rlt-adm-ynfgmxps/wA06/requests/import.json"
+    }
+  },
+  "work": "/tmp/rlt-adm-ynfgmxps/wA06"
+}

@@ -1,0 +1,467 @@
+{
+ "id": "RLT-GDB-001A",
+ "baseline": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "head": "31268747ee9d918a1798353848506290860492ca",
+ "controls_sha256": "643822d646722c773554984980567481b6a5a24757057a7eeace17a355e92f1d",
+ "harness_sha256": "88db63252688689149cb69ef99577009714d96ac9a0a31253220a946700b0b5e",
+ "started_utc": "2026-12-24T04:55:48Z",
+ "host": {
+  "uname": "Linux 6.18.44-fc-v5705 x86_64",
+  "cpus": 2,
+  "mem_mib": 8023
+ },
+ "elapsed_s": 1490,
+ "counts": {
+  "PASS": 19
+ },
+ "results": [
+  {
+   "id": "I01",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "every path outside rlt/ equals the baseline",
+   "observed": "equal",
+   "head": "31268747ee9d918a1798353848506290860492ca"
+  },
+  {
+   "id": "I02",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "digests and versions equal the RLT pins",
+   "observed": {
+    "verus": "0.2026.09.13.671956e",
+    "commit": "671956ec527d3b7164779f767bdbfe769bedce6c",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "digest_mismatches": {}
+   },
+   "digests": {
+    "verus/0.2026.09.13.671956e/verus-x86-linux/rust_verify": "3cfacec957eceda46a5e2048695b762604cf25d2f2bc95c53c46d7bd4f501184",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libvstd.rlib": "5c19284a60104ef2bc599e31e65c612816c4bd585b8ba3deefdb7697951b866e",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/vstd.vir": "ad33d161e8869e8783225857200b1c5fe59dc7861a665cb988efc8adfbccc089",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin.rlib": "0dcc3687abccbc362c83fdc114f81ada48a47e1a01adcb2ca0f29d8a7d4ebcd8",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin_macros.so": "cbdb8b5c89843b4eec2651b1b9838e72ee6eb3ceaef4f8ef4ac4e635384d97ca",
+    "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rustc": "859254978c0a0402c32f949f6de0d99aee73be8d15f45aac00ae1448aac51e74",
+    "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/librustc_driver-eaf3ed1d23ca5027.so": "96218b68a4a569c06c6fea5ee95b9052ce61c7316ac265a7963e7fea90e985d2",
+    "z3/4.16.0-manylinux_2_27/z3_solver-4.16.0.0.data/data/bin/z3": "a06c2a851d58c5f5a7c1e5de188fd0e1b1135e778112aee83ffd1a433685516b"
+   }
+  },
+  {
+   "id": "K01",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": "no difference from baseline source or independent reading",
+   "observed": {
+    "differences": [],
+    "fixed_files_equal": 97,
+    "generated_files": 10
+   }
+  },
+  {
+   "id": "P00",
+   "claim": "proof",
+   "result": "PASS",
+   "expected": {
+    "exit": 0,
+    "verified": 916,
+    "errors": 0
+   },
+   "observed": {
+    "exit": 0,
+    "verified": 916,
+    "errors": 0
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 77.0,
+    "cpu_s": 75.6,
+    "peak_group_rss_mib": 2523,
+    "log": "logs/P00.log",
+    "log_sha256": "d31708419d7022800c3f0bf409bcfa612b9132ab9ab2079ccd1169af721d9908"
+   }
+  },
+  {
+   "id": "C01",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "first_error": "error: invariant not satisfied at end of loop body"
+   },
+   "category": "incorrect_comparison",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 81.3,
+    "cpu_s": 80.0,
+    "peak_group_rss_mib": 2581,
+    "log": "logs/C01.log",
+    "log_sha256": "3ccb370d625021a71377cb625a8f6b2597f4f84944e1863560caf762c702f266"
+   }
+  },
+  {
+   "id": "C02",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "first_error": "error: invariant not satisfied at end of loop body"
+   },
+   "category": "dropped_duplicates",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 77.1,
+    "cpu_s": 76.4,
+    "peak_group_rss_mib": 2445,
+    "log": "logs/C02.log",
+    "log_sha256": "7f58733df75c0779af4efd1a5e05f171923d57e5e2d64b29db38ea84cdd7b5bf"
+   }
+  },
+  {
+   "id": "C03a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "first_error": "error: assertion failed"
+   },
+   "category": "incorrect_aggregate",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 91.8,
+    "cpu_s": 90.6,
+    "peak_group_rss_mib": 2542,
+    "log": "logs/C03a.log",
+    "log_sha256": "03e4cad71142961ddffa45fa0ee6b4e9f0ec5bd296cdbcc329a6525a3f99b968"
+   }
+  },
+  {
+   "id": "C03b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "first_error": "error: assertion failed"
+   },
+   "category": "incorrect_aggregate",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 92.8,
+    "cpu_s": 91.4,
+    "peak_group_rss_mib": 2525,
+    "log": "logs/C03b.log",
+    "log_sha256": "cf211e2c75124b2a220f756280986215eda87c29ba847609723a95701315c7d3"
+   }
+  },
+  {
+   "id": "C04a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "first_error": null
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [
+    "generated file gendb_params.rs differs from the published baseline",
+    "generated file query.rs differs from the published baseline",
+    "param_domain reads ('0', '9223372036854775807')"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 112.8,
+    "cpu_s": 110.9,
+    "peak_group_rss_mib": 2562,
+    "log": "logs/C04a.log",
+    "log_sha256": "2ef05a6eee2a66924adb3de9f3bf5e16ef5796368c7929be0b27723aaa6521ca"
+   }
+  },
+  {
+   "id": "C04b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "first_error": "error: precondition not satisfied"
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 106.6,
+    "cpu_s": 105.7,
+    "peak_group_rss_mib": 2591,
+    "log": "logs/C04b.log",
+    "log_sha256": "19b09555e12359f916b2c59e40a247ea1a31c2efa61fc46aed4e946051ddfa7b"
+   }
+  },
+  {
+   "id": "C04c",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "first_error": null
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [
+    "generated file gendb_constraints.rs differs from the published baseline",
+    "declared CHECK reads Pred::Cmp { op: CmpOp::Ge, a: Expr::Col(0), b: Expr::Lit(Literal::Int { v: 1000000, kind: IntKind::Int4 }) }"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 113.3,
+    "cpu_s": 110.2,
+    "peak_group_rss_mib": 2559,
+    "log": "logs/C04c.log",
+    "log_sha256": "e20b5587cc36da31fabf1e27fca6f8d1ae0ab2fb5d7c9d1cae0041ca5be9b6e1"
+   }
+  },
+  {
+   "id": "C05a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "first_error": null
+   },
+   "category": "modified_fixed_specification",
+   "correspondence": [
+    "generated file query.rs differs from the published baseline",
+    "query_spec_at reads OrderedQuery { body: Query::Aggregate { aggs: seq![Agg::CountStar], input: Box::new(Query::Filter { pred: Pred::Cmp { op: CmpOp::Ge, a: Expr::Col(0), b: Expr::Lit(ps[0]) }, input: Box::new(Query::Table(0)) }) }, keys: seq![], limit: None, offset: 0 }"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 94.3,
+    "cpu_s": 93.4,
+    "peak_group_rss_mib": 2578,
+    "log": "logs/C05a.log",
+    "log_sha256": "7e8d0381ae813e90ca3024ace96406b909a854950108487c671fe835e8e4ec2b"
+   }
+  },
+  {
+   "id": "C05b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "first_error": null
+   },
+   "category": "modified_fixed_specification",
+   "correspondence": [
+    "fixed file gendb_shim.rs differs from src/gendb/runtime/verus/shim_v4/records.rs+src/gendb/runtime/verus/shim_v4/query.rs+src/gendb/runtime/verus/shim_v4/query_call.rs"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 103.5,
+    "cpu_s": 100.9,
+    "peak_group_rss_mib": 2545,
+    "log": "logs/C05b.log",
+    "log_sha256": "5120df999c782e37e61d990b9b6495358b0e6dc8981774efcc5f59919b219d6c"
+   }
+  },
+  {
+   "id": "C06a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "first_error": "error: assertion failed"
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 96.8,
+    "cpu_s": 95.5,
+    "peak_group_rss_mib": 2472,
+    "log": "logs/C06a.log",
+    "log_sha256": "db6baea00bf1618d2b53a2a90172e9de082fe6a991dee020621989de5a9c4862"
+   }
+  },
+  {
+   "id": "C06b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "first_error": "error: assertion failed"
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 82.9,
+    "cpu_s": 81.8,
+    "peak_group_rss_mib": 2631,
+    "log": "logs/C06b.log",
+    "log_sha256": "6640995ef674050917d82ed4806f17dad0ffe155c0deafea213a07bb3e9642bc"
+   }
+  },
+  {
+   "id": "C06c",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "ADMISSION_SCAN"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "NONE_IN_CORE",
+    "verified": 918,
+    "errors": 0,
+    "first_error": null
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 0,
+    "wall_s": 93.1,
+    "cpu_s": 90.9,
+    "peak_group_rss_mib": 2566,
+    "log": "logs/C06c.log",
+    "log_sha256": "c4f5b08c494437ea7caad45e8f3d8ba5b8915fb03bd581cf19fe8ed2d54d6841"
+   }
+  },
+  {
+   "id": "C07a",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "EVIDENCE_INTEGRITY",
+   "observed": "record accepted for its crate, rejected for the C01 crate"
+  },
+  {
+   "id": "C07b",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": {
+    "clean_cache": "REJECT",
+    "poisoned_cache": "ACCEPT",
+    "rejected_by": "NONE"
+   },
+   "observed": {
+    "clean_cache": "REJECT",
+    "poisoned_cache": "ACCEPT"
+   },
+   "clean_first_error": "error: postcondition not satisfied",
+   "clean_run": {
+    "exit": 1,
+    "wall_s": 3.9,
+    "cpu_s": 3.3,
+    "peak_group_rss_mib": 361,
+    "log": "logs/C07b-clean.log",
+    "log_sha256": "d90ecfa4622e15195999190df44dbaf1e5662c71393284a175e5870a26dac74d"
+   },
+   "poisoned_run": {
+    "exit": 0,
+    "wall_s": 1.0,
+    "cpu_s": 0.8,
+    "peak_group_rss_mib": 286,
+    "log": "logs/C07b-poisoned.log",
+    "log_sha256": "39bb92a9a90e6b82618a4c692bd41c2d80fe2f8df854fd13580c974f171737c4"
+   }
+  },
+  {
+   "id": "C07c",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "EVIDENCE_INTEGRITY"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rlt_toolchain_digest": "REJECT"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.2,
+    "cpu_s": 0.0,
+    "peak_group_rss_mib": 2,
+    "log": "logs/C07c.log",
+    "log_sha256": "c4d942cf7069faa27182e9f5cd9b94c7d62719f2a19a09908b0e4f9b0571fa13"
+   }
+  }
+ ]
+}

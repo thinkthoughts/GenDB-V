@@ -1,0 +1,8 @@
+error: external_body/assume_specification not allowed with --no-cheating
+  --> /tmp/rlt-gdb-jp8b8zz9/C06b-iso/src/agent/mod.rs:29:1
+   |
+29 | pub proof fn rlt_false() ensures false, {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

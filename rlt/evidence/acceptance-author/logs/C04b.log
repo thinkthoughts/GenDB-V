@@ -1,0 +1,14 @@
+error: precondition not satisfied
+   --> /tmp/rlt-gdb-jp8b8zz9/C04b/src/gendb_entry.rs:198:18
+    |
+198 |     let answer = crate::agent::query(&mut stores, &params, workers, &mut dispatch);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+   ::: /tmp/rlt-gdb-jp8b8zz9/C04b/src/agent/mod.rs:35:9
+    |
+ 35 |         params.p0 >= 0,
+    |         -------------- failed precondition
+
+verification results:: 915 verified, 1 errors
+error: aborting due to 1 previous error
+

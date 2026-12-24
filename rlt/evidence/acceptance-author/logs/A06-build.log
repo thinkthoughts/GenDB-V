@@ -1,0 +1,11 @@
+verification results:: 915 verified, 0 errors
+warning: comparison is useless due to type limits
+  --> /tmp/rlt-adm-ynfgmxps/swap/src/gendb_params.rs:69:45
+   |
+69 |     if !(-9223372036854775808i64 <= p.p0 && p.p0 <= 9223372036854775807i64) {
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_comparisons)]` on by default
+
+warning: 1 warning emitted
+

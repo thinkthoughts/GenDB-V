@@ -1,0 +1,29 @@
+note: recommendation not met
+  --> /tmp/rlt-gdb-jp8b8zz9/C03a/src/agent/mod.rs:59:43
+   |
+59 |             forall|j: int| 0 <= j < n ==> #[trigger] xs[0 + j][0] == (Val::Int(values@[j] as int)),
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  --> seq.rs:972:12
+   |
+   = note: recommendation not met
+
+note: recommendation not met
+  --> /tmp/rlt-gdb-jp8b8zz9/C03a/src/agent/mod.rs:68:20
+   |
+68 |             assert(xs[0 + i as int][0] == Val::Int(values@[i as int] as int));
+   |                    ^^^^^^^^^^^^^^^^^^^
+   |
+  --> seq.rs:972:12
+   |
+   = note: recommendation not met
+
+error: assertion failed
+  --> /tmp/rlt-gdb-jp8b8zz9/C03a/src/agent/mod.rs:88:24
+   |
+88 |                 assert(out@[0]@.map_values(|v: EVal| v@) =~= seq![Val::Int(count as int)]);
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assertion failed
+
+verification results:: 915 verified, 1 errors
+error: aborting due to 1 previous error
+

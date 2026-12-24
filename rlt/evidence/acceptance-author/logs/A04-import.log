@@ -1,0 +1,36 @@
+gendb run: data: done earlier
+gendb run: constraints/tiny: done earlier
+gendb run: prepare: done earlier
+gendb run: import: done earlier
+{
+  "import": "/tmp/rlt-adm-ynfgmxps/w0/logs/import.json",
+  "next": "gendb serve /tmp/rlt-adm-ynfgmxps/workload --out /tmp/rlt-adm-ynfgmxps/w0",
+  "steps": {
+    "constraints/tiny": {
+      "exit": 0,
+      "finished_unix_ms": 1798094056443,
+      "record": "/tmp/rlt-adm-ynfgmxps/w0/constraints/tiny.json"
+    },
+    "data": {
+      "exit": 0,
+      "finished_unix_ms": 1798094055808,
+      "record": null
+    },
+    "import": {
+      "exit": 0,
+      "finished_unix_ms": 1798094200775,
+      "record": "/tmp/rlt-adm-ynfgmxps/w0/logs/import.json"
+    },
+    "prepare": {
+      "exit": 0,
+      "finished_unix_ms": 1798094100145,
+      "record": "/tmp/rlt-adm-ynfgmxps/w0/logs/prepare.json"
+    },
+    "requests": {
+      "exit": 0,
+      "finished_unix_ms": 1798094056444,
+      "record": "/tmp/rlt-adm-ynfgmxps/w0/requests/import.json"
+    }
+  },
+  "work": "/tmp/rlt-adm-ynfgmxps/w0"
+}

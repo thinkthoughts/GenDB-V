@@ -1,0 +1,35 @@
+{
+ "id": "RLT-GDB-001A",
+ "baseline": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "head": "d8e58faf9a7b120e7fbc30beef6445ad5e2b0669",
+ "controls_sha256": "643822d646722c773554984980567481b6a5a24757057a7eeace17a355e92f1d",
+ "harness_sha256": "39e951c0d36264c87571754502bc66f6efa119c11a2f2bc10768b4f10d485e5e",
+ "started_utc": "2026-12-24T05:44:24Z",
+ "host": {
+  "uname": "Linux 6.18.44-fc-v5705 x86_64",
+  "cpus": 2,
+  "mem_mib": 8023
+ },
+ "gendb_sha256": "19f4f55ba0197ea5a9343a283880247faed723c281a65020642c83d04ab24052",
+ "elapsed_s": 135,
+ "counts": {
+  "FAIL": 1
+ },
+ "results": [
+  {
+   "id": "A00",
+   "claim": "execution",
+   "result": "FAIL",
+   "expected": "ADMITTED, every registered answer returned, $1 = 9223372036854775808 refused",
+   "observed": "not admitted",
+   "run": {
+    "exit": 0,
+    "wall_s": 134.3,
+    "cpu_s": 213.3,
+    "peak_group_rss_mib": 2622,
+    "log": "logs/A00-import.log",
+    "log_sha256": "d914f814f448a17525a21dd12fcd90d5aa137613700d8c81564f993525833f80"
+   }
+  }
+ ]
+}

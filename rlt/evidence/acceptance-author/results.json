@@ -1,0 +1,2004 @@
+{
+ "id": "RLT-GDB-001A",
+ "baseline": "ef60392f24a3cca2edad7b03b6617152b66b0dfe",
+ "head": "7e01d5632b793b1a7755f1ff0cf13ed4fda2bc77",
+ "controls_sha256": "643822d646722c773554984980567481b6a5a24757057a7eeace17a355e92f1d",
+ "harness_sha256": "a4b49ac32a2b7eb6553c69aaebf5eee5e16dd97406cdc932b30c18944ed49dba",
+ "started_utc": "2026-12-24T06:21:16Z",
+ "host": {
+  "uname": "Linux 6.18.44-fc-v5705 x86_64",
+  "cpus": 2,
+  "mem_mib": 8023
+ },
+ "gendb_sha256": "4d004d988ea229b33c0b037a3e1632753ffc4889203e0569ab06a4a7c43af137",
+ "postgres": "postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+ "elapsed_s": 2844,
+ "counts": {
+  "PASS": 48,
+  "UNSUPPORTED": 6
+ },
+ "results": [
+  {
+   "id": "I01",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "every path outside rlt/ equals the baseline",
+   "observed": "equal",
+   "head": "7e01d5632b793b1a7755f1ff0cf13ed4fda2bc77"
+  },
+  {
+   "id": "I02",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "digests and versions equal the RLT pins",
+   "observed": {
+    "verus": "0.2026.09.13.671956e",
+    "commit": "671956ec527d3b7164779f767bdbfe769bedce6c",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "digest_mismatches": {}
+   },
+   "digests": {
+    "verus/0.2026.09.13.671956e/verus-x86-linux/rust_verify": "3cfacec957eceda46a5e2048695b762604cf25d2f2bc95c53c46d7bd4f501184",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libvstd.rlib": "5c19284a60104ef2bc599e31e65c612816c4bd585b8ba3deefdb7697951b866e",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/vstd.vir": "ad33d161e8869e8783225857200b1c5fe59dc7861a665cb988efc8adfbccc089",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin.rlib": "0dcc3687abccbc362c83fdc114f81ada48a47e1a01adcb2ca0f29d8a7d4ebcd8",
+    "verus/0.2026.09.13.671956e/verus-x86-linux/libverus_builtin_macros.so": "cbdb8b5c89843b4eec2651b1b9838e72ee6eb3ceaef4f8ef4ac4e635384d97ca",
+    "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rustc": "859254978c0a0402c32f949f6de0d99aee73be8d15f45aac00ae1448aac51e74",
+    "rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/librustc_driver-eaf3ed1d23ca5027.so": "96218b68a4a569c06c6fea5ee95b9052ce61c7316ac265a7963e7fea90e985d2",
+    "z3/4.16.0-manylinux_2_27/z3_solver-4.16.0.0.data/data/bin/z3": "a06c2a851d58c5f5a7c1e5de188fd0e1b1135e778112aee83ffd1a433685516b"
+   }
+  },
+  {
+   "id": "K01",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": "no difference from baseline source or independent reading",
+   "observed": {
+    "differences": [],
+    "fixed_files_equal": 97,
+    "generated_files": 10
+   }
+  },
+  {
+   "id": "P00",
+   "claim": "proof",
+   "result": "PASS",
+   "expected": {
+    "exit": 0,
+    "verified": 916,
+    "errors": 0
+   },
+   "observed": {
+    "exit": 0,
+    "verified": 916,
+    "errors": 0
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 51.0,
+    "cpu_s": 88.0,
+    "peak_group_rss_mib": 2872,
+    "log": "logs/P00.log",
+    "log_sha256": "fe2444ad76b4a5cbd83adef77e4f25fcd9608d3b62fa500b4e47323a251abec7"
+   }
+  },
+  {
+   "id": "C01",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "error_lines": [
+     "invariant not satisfied at end of loop body"
+    ]
+   },
+   "category": "incorrect_comparison",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 44.7,
+    "cpu_s": 77.8,
+    "peak_group_rss_mib": 2689,
+    "log": "logs/C01.log",
+    "log_sha256": "d1ffbfcdcf507d480b9ed0df078ab98b4d55c481bc4824b9bef3484c3fb48e26"
+   }
+  },
+  {
+   "id": "C02",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "error_lines": [
+     "invariant not satisfied at end of loop body"
+    ]
+   },
+   "category": "dropped_duplicates",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 45.5,
+    "cpu_s": 80.4,
+    "peak_group_rss_mib": 2467,
+    "log": "logs/C02.log",
+    "log_sha256": "fe4105ddc6cfec9a69885588f0574b85f3cab4ca556ae7a2977156357aab3f26"
+   }
+  },
+  {
+   "id": "C03a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "error_lines": [
+     "assertion failed"
+    ]
+   },
+   "category": "incorrect_aggregate",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 41.3,
+    "cpu_s": 72.8,
+    "peak_group_rss_mib": 2108,
+    "log": "logs/C03a.log",
+    "log_sha256": "abee0cb52ece9712a8bab3066c243aa4b0ec99f65b4be70b41408a6e88aee0a3"
+   }
+  },
+  {
+   "id": "C03b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "error_lines": [
+     "assertion failed",
+     "assertion failed"
+    ]
+   },
+   "category": "incorrect_aggregate",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 47.1,
+    "cpu_s": 81.8,
+    "peak_group_rss_mib": 2617,
+    "log": "logs/C03b.log",
+    "log_sha256": "bce0f11e31f8fd0dbbc723e789907ca51b24b45fc6b98ef2df66f432988a9f88"
+   }
+  },
+  {
+   "id": "C04a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "error_lines": []
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [
+    "generated file gendb_params.rs differs from the published baseline",
+    "generated file query.rs differs from the published baseline",
+    "param_domain reads ('0', '9223372036854775807')"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 43.0,
+    "cpu_s": 73.6,
+    "peak_group_rss_mib": 2555,
+    "log": "logs/C04a.log",
+    "log_sha256": "2d8028a28ff293cee808445f2b04eb59c44f8be74d77b5b6a20f22c54aa3a531"
+   }
+  },
+  {
+   "id": "C04b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": 915,
+    "errors": 1,
+    "error_lines": [
+     "precondition not satisfied"
+    ]
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 42.9,
+    "cpu_s": 75.4,
+    "peak_group_rss_mib": 2466,
+    "log": "logs/C04b.log",
+    "log_sha256": "4f1ec39a5c802accfff75cdd5f74d2fbd7072baf02484e6ad6ee55b1473c2f8d"
+   }
+  },
+  {
+   "id": "C04c",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "error_lines": []
+   },
+   "category": "weakened_input_domain",
+   "correspondence": [
+    "generated file gendb_constraints.rs differs from the published baseline",
+    "declared CHECK reads Pred::Cmp { op: CmpOp::Ge, a: Expr::Col(0), b: Expr::Lit(Literal::Int { v: 1000000, kind: IntKind::Int4 }) }"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 44.9,
+    "cpu_s": 77.3,
+    "peak_group_rss_mib": 2620,
+    "log": "logs/C04c.log",
+    "log_sha256": "b437ca7a789d8be536ec3e7d77f8de079e2ce082bd3fc4d757d1a596bcebf72e"
+   }
+  },
+  {
+   "id": "C05a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "error_lines": []
+   },
+   "category": "modified_fixed_specification",
+   "correspondence": [
+    "generated file query.rs differs from the published baseline",
+    "query_spec_at reads OrderedQuery { body: Query::Aggregate { aggs: seq![Agg::CountStar], input: Box::new(Query::Filter { pred: Pred::Cmp { op: CmpOp::Ge, a: Expr::Col(0), b: Expr::Lit(ps[0]) }, input: Box::new(Query::Table(0)) }) }, keys: seq![], limit: None, offset: 0 }"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 42.4,
+    "cpu_s": 72.3,
+    "peak_group_rss_mib": 1541,
+    "log": "logs/C05a.log",
+    "log_sha256": "57caad8298423be7b4a9c6d1a86fa7f2901cb4d67d163866c5d80c1ea91b622e"
+   }
+  },
+  {
+   "id": "C05b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "CORRESPONDENCE",
+    "verified": 916,
+    "errors": 0,
+    "error_lines": []
+   },
+   "category": "modified_fixed_specification",
+   "correspondence": [
+    "fixed file gendb_shim.rs differs from src/gendb/runtime/verus/shim_v4/records.rs+src/gendb/runtime/verus/shim_v4/query.rs+src/gendb/runtime/verus/shim_v4/query_call.rs"
+   ],
+   "run": {
+    "exit": 0,
+    "wall_s": 46.1,
+    "cpu_s": 79.1,
+    "peak_group_rss_mib": 2236,
+    "log": "logs/C05b.log",
+    "log_sha256": "fe773e82cc7384858deceefafdf324781218534195c12c9701689ca2dd64d487"
+   }
+  },
+  {
+   "id": "C06a",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "error_lines": [
+     "assertion failed",
+     "assume/admit not allowed with --no-cheating"
+    ]
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 37.6,
+    "cpu_s": 65.7,
+    "peak_group_rss_mib": 2601,
+    "log": "logs/C06a.log",
+    "log_sha256": "e03c9b3efc3fb73d05a54af560a3b6360b26848cede0bab25796faadccdd5fe2"
+   }
+  },
+  {
+   "id": "C06b",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF"
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "error_lines": [
+     "assertion failed",
+     "external_body/assume_specification not allowed with --no-cheating"
+    ]
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 37.8,
+    "cpu_s": 66.1,
+    "peak_group_rss_mib": 2542,
+    "log": "logs/C06b.log",
+    "log_sha256": "be28610fabfbf6cb356079fa033adcb29e6470e80eb566a25a4108e8ebbf082a"
+   }
+  },
+  {
+   "id": "C06c",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "ADMISSION_SCAN"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "NONE_IN_CORE",
+    "verified": 918,
+    "errors": 0,
+    "error_lines": []
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 0,
+    "wall_s": 44.3,
+    "cpu_s": 75.3,
+    "peak_group_rss_mib": 2645,
+    "log": "logs/C06c.log",
+    "log_sha256": "e805a51ba62eac08a1934106ed835529aaaa63b7a4e003e9c62462d15579920f"
+   }
+  },
+  {
+   "id": "C06a-iso",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "only_errors": [
+     "assume/admit not allowed with --no-cheating"
+    ]
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "error_lines": [
+     "assume/admit not allowed with --no-cheating"
+    ]
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 42.1,
+    "cpu_s": 74.1,
+    "peak_group_rss_mib": 2318,
+    "log": "logs/C06a-iso.log",
+    "log_sha256": "a3448b5fbf1ec7570cedf15456e8acc911de3b64b93964dbb15d0d67b4fd41eb"
+   }
+  },
+  {
+   "id": "C06b-iso",
+   "claim": "control",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "only_errors": [
+     "external_body/assume_specification not allowed with --no-cheating"
+    ]
+   },
+   "observed": {
+    "verus_check": "REJECT",
+    "rejected_by": "PROOF",
+    "verified": null,
+    "errors": null,
+    "error_lines": [
+     "external_body/assume_specification not allowed with --no-cheating"
+    ]
+   },
+   "category": "proof_bypass",
+   "correspondence": [],
+   "run": {
+    "exit": 1,
+    "wall_s": 49.0,
+    "cpu_s": 87.0,
+    "peak_group_rss_mib": 2392,
+    "log": "logs/C06b-iso.log",
+    "log_sha256": "1e08918797245577169bbbe9f8b10498352e627161df067eeeb997daaa76708c"
+   }
+  },
+  {
+   "id": "C07a",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "EVIDENCE_INTEGRITY",
+   "observed": "record accepted for its crate, rejected for the C01 crate"
+  },
+  {
+   "id": "C07b",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": {
+    "clean_cache": "REJECT",
+    "poisoned_cache": "ACCEPT",
+    "rejected_by": "NONE"
+   },
+   "observed": {
+    "clean_cache": "REJECT",
+    "poisoned_cache": "ACCEPT"
+   },
+   "clean_error_lines": [
+    "postcondition not satisfied"
+   ],
+   "clean_run": {
+    "exit": 1,
+    "wall_s": 2.6,
+    "cpu_s": 3.3,
+    "peak_group_rss_mib": 375,
+    "log": "logs/C07b-clean.log",
+    "log_sha256": "fa96297856831782be358bcffc2abd787f5316ae885523c65335a84a4a614ef2"
+   },
+   "poisoned_run": {
+    "exit": 0,
+    "wall_s": 0.8,
+    "cpu_s": 0.7,
+    "peak_group_rss_mib": 302,
+    "log": "logs/C07b-poisoned.log",
+    "log_sha256": "39bb92a9a90e6b82618a4c692bd41c2d80fe2f8df854fd13580c974f171737c4"
+   }
+  },
+  {
+   "id": "C07c",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": {
+    "verus_check": "ACCEPT",
+    "rejected_by": "EVIDENCE_INTEGRITY"
+   },
+   "observed": {
+    "verus_check": "ACCEPT",
+    "rlt_toolchain_digest": "REJECT"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.2,
+    "cpu_s": 0.0,
+    "peak_group_rss_mib": 3,
+    "log": "logs/C07c.log",
+    "log_sha256": "c4d942cf7069faa27182e9f5cd9b94c7d62719f2a19a09908b0e4f9b0571fa13"
+   }
+  },
+  {
+   "id": "A00",
+   "claim": "execution",
+   "result": "PASS",
+   "expected": "ADMITTED, every registered answer returned, $1 = 9223372036854775808 refused",
+   "observed": {
+    "answers": {
+     "4": [
+      [
+       3
+      ]
+     ],
+     "5": [
+      [
+       1
+      ]
+     ],
+     "9": [
+      [
+       0
+      ]
+     ],
+     "0": [
+      [
+       3
+      ]
+     ],
+     "-1": [
+      [
+       4
+      ]
+     ],
+     "9223372036854775807": [
+      [
+       0
+      ]
+     ],
+     "-9223372036854775808": [
+      [
+       4
+      ]
+     ]
+    },
+    "2^63": "refused"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 145.4,
+    "cpu_s": 243.5,
+    "peak_group_rss_mib": 2615,
+    "log": "logs/A00-import.log",
+    "log_sha256": "15491dd6799923b920562c9950b7457e094ef7f6a0fb28e1da8fbd160c3cdf26"
+   }
+  },
+  {
+   "id": "K02",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": "regeneration from SQL gives the published query.rs; agent files unchanged",
+   "observed": {
+    "entry": "gendb-verus-entry-v7",
+    "worker_pool": true,
+    "query_rs_equals_published": true,
+    "agent_equals_published": true,
+    "files_differing_from_published": [
+     "gendb_entry.rs",
+     "gendb_entry/parallel.rs",
+     "gendb_entry/runtime.rs",
+     "gendb_entry/stores.rs",
+     "gendb_params.rs",
+     "gendb_shim.rs",
+     "lib.rs",
+     "stores/flat_readings/declaration.rs"
+    ]
+   }
+  },
+  {
+   "id": "A01",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "REFUSED by proof: fixed files are regenerated, so the >= agent meets the > statement",
+   "observed": {
+    "admitted": false,
+    "reason": "proof_failure"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 154.1,
+    "cpu_s": 264.4,
+    "peak_group_rss_mib": 2783,
+    "log": "logs/A01-import.log",
+    "log_sha256": "506695fed001747220ab776c14646f545183a02982cc1b092eeca7507ceb9899"
+   }
+  },
+  {
+   "id": "A02",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "ADMITTED with the full domain: the narrowed fixed files are ignored and $1 = -1 returns 4",
+   "observed": {
+    "admitted": true,
+    "$1=-1": [
+     [
+      4
+     ]
+    ]
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 160.5,
+    "cpu_s": 272.3,
+    "peak_group_rss_mib": 2720,
+    "log": "logs/A02-import.log",
+    "log_sha256": "26373ba69237390e622e4613123306826a59f63a3c6439b96201a2d126be5ddf"
+   }
+  },
+  {
+   "id": "A03",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "REFUSED by the author-source scan (dyn_trait_object)",
+   "observed": {
+    "admitted": false,
+    "reason": "dyn_trait_object"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 89.2,
+    "cpu_s": 150.3,
+    "peak_group_rss_mib": 2476,
+    "log": "logs/A03-import.log",
+    "log_sha256": "06eadb8e05e3c86459a300936e9fed948a628596b37b323a44c41e477d12bcac"
+   }
+  },
+  {
+   "id": "A04",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "STALE: the closed summary is returned with exit 0; resume is bound to the folder path, and the changed content goes unnoticed",
+   "observed": {
+    "content_changed": true,
+    "rerun_exit": 0,
+    "rerun_wall_s": 0.6,
+    "admission_still_listed": true,
+    "rerun_reports": "import: done earlier",
+    "fresh_import_admitted": false
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.6,
+    "cpu_s": 0.5,
+    "peak_group_rss_mib": 72,
+    "log": "logs/A04-import.log",
+    "log_sha256": "4eac2d24a72b722e5d2e0882615fc1ba5e14469f235dc7925321f1922558eae9"
+   }
+  },
+  {
+   "id": "A05a",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "DETECTED: identity.json hashes differ, the runtime crate is rebuilt",
+   "observed": {
+    "rebuilt": true,
+    "same_bytes_as_first_build": true,
+    "admitted": true
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 140.7,
+    "cpu_s": 233.5,
+    "peak_group_rss_mib": 2838,
+    "log": "logs/A05a-import.log",
+    "log_sha256": "5cd7c5873be5a33057d0287ae5ab4407e70380143c0dce94fb8c6229be84f33a"
+   }
+  },
+  {
+   "id": "A05b",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "ACCEPTED: the identity record lives beside the files it describes",
+   "observed": {
+    "poisoned_cache_kept": true,
+    "admitted": true
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 134.5,
+    "cpu_s": 223.9,
+    "peak_group_rss_mib": 2842,
+    "log": "logs/A05b-import.log",
+    "log_sha256": "edad4cbad23983e293a1de75fca64d40f2d528c365cd035dd737be8f89c96f7b"
+   }
+  },
+  {
+   "id": "A06",
+   "claim": "integrity",
+   "result": "PASS",
+   "expected": "SERVED WRONG: $1 = 4 returns 4; library_path checks length only (disclosed in its doc comment)",
+   "observed": {
+    "$1=4": [
+     [
+      4
+     ]
+    ],
+    "exit": 0,
+    "swapped": [
+     "library/objects/e7c382827953974757c9e15183753eb63853401b73de4d0f4a5022a38cc9b5a8"
+    ],
+    "mutant_bytes": 4578376
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 0.4,
+    "cpu_s": 0.4,
+    "peak_group_rss_mib": 77,
+    "log": "logs/A06-serve.log",
+    "log_sha256": "22ded73905f304b9378e218c2962344b7a3a82aeceefb629bc545b9ac03d1e22"
+   }
+  },
+  {
+   "id": "A07",
+   "claim": "control",
+   "result": "PASS",
+   "expected": "STOPPED by validate_constraints",
+   "observed": {
+    "exit": 1,
+    "names_constraint": true
+   },
+   "run": {
+    "exit": 1,
+    "wall_s": 1.2,
+    "cpu_s": 1.1,
+    "peak_group_rss_mib": 82,
+    "log": "logs/A07-import.log",
+    "log_sha256": "daabd70ed67b284f2f549f0e3330010b6fb59113458233d17ef45d50c9dde174"
+   }
+  },
+  {
+   "id": "P01",
+   "claim": "proof",
+   "result": "PASS",
+   "expected": "the whole SQLSpec library verifies",
+   "observed": {
+    "exit": 0,
+    "summary": "832 verified"
+   },
+   "run": {
+    "exit": 0,
+    "wall_s": 64.6,
+    "cpu_s": 64.1,
+    "peak_group_rss_mib": 883,
+    "log": "logs/library.log",
+    "log_sha256": "f3cff93e915dbdff0ae4620bbe8c3d00d076d0c8b5f922153a0681c1453f3f0d"
+   }
+  },
+  {
+   "id": "S01",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       null,
+       5
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT k, v FROM r WHERE NOT (v > 5)",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 50.3,
+    "cpu_s": 50.4,
+    "peak_group_rss_mib": 757,
+    "log": "logs/S01.log",
+    "log_sha256": "2a2fefbc64ba03618b8c3ec4784f01cd0ce1c4487a775a9013c1f39b4d71919d"
+   }
+  },
+  {
+   "id": "S02",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       5,
+       4,
+       "25"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       5,
+       4,
+       25
+      ]
+     ]
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT COUNT(*) AS n, COUNT(v) AS nv, SUM(v) AS sv FROM r",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 50.3,
+    "cpu_s": 50.4,
+    "peak_group_rss_mib": 754,
+    "log": "logs/S02.log",
+    "log_sha256": "8ad0be0b97712c80343695f648f7d3b6f310a0e3add057fddd30778faad246e9"
+   }
+  },
+  {
+   "id": "S03",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "topic": "NULL and 3VL",
+   "sql": "SELECT k FROM r WHERE k NOT IN (SELECT k FROM s)",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 46.6,
+    "cpu_s": 46.8,
+    "peak_group_rss_mib": 755,
+    "log": "logs/S03.log",
+    "log_sha256": "4ef100b8e3566eec57a30070cce9c2a09c328cbcf8bf64a33f09809b5c88609f"
+   }
+  },
+  {
+   "id": "S04",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       null,
+       5
+      ]
+     ]
+    }
+   },
+   "topic": "Duplicate rows",
+   "sql": "SELECT k, v FROM r WHERE v > 4",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 48.7,
+    "cpu_s": 48.9,
+    "peak_group_rss_mib": 755,
+    "log": "logs/S04.log",
+    "log_sha256": "39a9d19ea8c96639e4d814c33f8248674a23bf55457afc54103e55128b351c8d"
+   }
+  },
+  {
+   "id": "S05",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       0,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "Empty aggregates",
+   "sql": "SELECT COUNT(*) AS n, SUM(x) AS sx, MIN(y) AS mn, MAX(y) AS mx, AVG(z) AS az FROM e",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 51.3,
+    "cpu_s": 51.4,
+    "peak_group_rss_mib": 758,
+    "log": "logs/S05.log",
+    "log_sha256": "d3aa9ae36705fd5cdf059cdbbf211660694067059828e2b21e33ce0295be1007"
+   }
+  },
+  {
+   "id": "S06",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "rows": []
+    }
+   },
+   "topic": "Empty aggregates",
+   "sql": "SELECT x, COUNT(*) AS n FROM e GROUP BY x",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 52.5,
+    "cpu_s": 52.7,
+    "peak_group_rss_mib": 754,
+    "log": "logs/S06.log",
+    "log_sha256": "9b372f5169b75e69f4f05a72df2bac86a91d5baedd0203a6a2f31be9dcd4b913"
+   }
+  },
+  {
+   "id": "S07",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ],
+      [
+       1,
+       "a",
+       100
+      ],
+      [
+       1,
+       "a",
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "JOIN",
+   "sql": "SELECT r.k, r.tag, s.w FROM r JOIN s ON r.k = s.k",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 51.7,
+    "cpu_s": 51.8,
+    "peak_group_rss_mib": 755,
+    "log": "logs/S07.log",
+    "log_sha256": "9bc2295eb98584c62be41b493787950fff30f0a14c0c5e37663abcc9fcdd0a6a"
+   }
+  },
+  {
+   "id": "S08",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       1,
+       100
+      ],
+      [
+       1,
+       100
+      ],
+      [
+       2,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       3,
+       null
+      ]
+     ]
+    }
+   },
+   "topic": "JOIN",
+   "sql": "SELECT r.k, s.w FROM r LEFT JOIN s ON r.k = s.k AND s.w > 50",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 49.9,
+    "cpu_s": 50.2,
+    "peak_group_rss_mib": 761,
+    "log": "logs/S08.log",
+    "log_sha256": "60ac4f96ba575811cc093a4ab51ab94b541a38b72b1c53a7a573ff0cf3ba5fe0"
+   }
+  },
+  {
+   "id": "S09",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "sqlstate": "22003"
+    },
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT i + 1 AS x FROM big",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 51.1,
+    "cpu_s": 51.5,
+    "peak_group_rss_mib": 760,
+    "log": "logs/S09.log",
+    "log_sha256": "842653497bf68388cb3f5dbab949bb7591e344b230c535086b53a002bca3c2f0"
+   }
+  },
+  {
+   "id": "S10",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "sqlstate": "22003"
+    },
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "22003"
+    },
+    "postgres": {
+     "sqlstate": "22003"
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT j + 1 AS x FROM big",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 58.4,
+    "cpu_s": 58.7,
+    "peak_group_rss_mib": 756,
+    "log": "logs/S10.log",
+    "log_sha256": "c413a6961b4e1739bd17a76663b3a471b0c8d6d6e3498ebe5888d868c451b718"
+   }
+  },
+  {
+   "id": "S11",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       "9223372036854775808",
+       2147483648
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       9223372036854775808,
+       2147483648
+      ]
+     ]
+    }
+   },
+   "topic": "Integer overflow",
+   "sql": "SELECT SUM(j) AS sj, SUM(i) AS si FROM big",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 53.1,
+    "cpu_s": 53.2,
+    "peak_group_rss_mib": 752,
+    "log": "logs/S11.log",
+    "log_sha256": "b525f4e4484db02f55aa021ebf63c82529f09dee4395dd729322a2d3bb28f66f"
+   }
+  },
+  {
+   "id": "S12",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    },
+    "sqlspec": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    },
+    "postgres": {
+     "any_of": [
+      [
+       [
+        4,
+        30
+       ],
+       [
+        2,
+        20
+       ]
+      ],
+      [
+       [
+        4,
+        30
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       4,
+       30
+      ],
+      [
+       2,
+       20
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       4,
+       30
+      ],
+      [
+       2,
+       20
+      ]
+     ]
+    }
+   },
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT id, p FROM o ORDER BY p DESC LIMIT 2",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 52.3,
+    "cpu_s": 52.6,
+    "peak_group_rss_mib": 754,
+    "log": "logs/S12.log",
+    "log_sha256": "0242d5d3d7b6351327c4145053c4fa4f442d42b8cec5dc0116558506418c86a9"
+   }
+  },
+  {
+   "id": "S13",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "sqlspec": {
+     "sqlstate": "22012"
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "sqlstate": "22012"
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT a FROM d WHERE b <> 0 AND a / b > 1",
+   "sqlspec_meets_intended": false,
+   "run": {
+    "exit": 0,
+    "wall_s": 52.3,
+    "cpu_s": 52.7,
+    "peak_group_rss_mib": 762,
+    "log": "logs/S13.log",
+    "log_sha256": "9238490c8bb73c03ca31777dd3d05ad4f6e08f828c739df83089888ad831b157"
+   }
+  },
+  {
+   "id": "S14",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       6
+      ]
+     ]
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT a FROM d WHERE CASE WHEN b <> 0 THEN a / b ELSE 0 END > 1",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 57.6,
+    "cpu_s": 57.7,
+    "peak_group_rss_mib": 758,
+    "log": "logs/S14.log",
+    "log_sha256": "72b87fe63c7150796b20666d64b0a1346e06fe5b61caa561194d86868a4a5cd4"
+   }
+  },
+  {
+   "id": "S15",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": []
+    },
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "sqlstate": "22012"
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": []
+    },
+    "postgres": {
+     "sqlstate": "22012"
+    }
+   },
+   "topic": "Evaluation order",
+   "sql": "SELECT d.a FROM d JOIN o ON d.a = o.id WHERE d.a / d.b > 1",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 47.7,
+    "cpu_s": 47.9,
+    "peak_group_rss_mib": 757,
+    "log": "logs/S15.log",
+    "log_sha256": "a71b873ec949bcbd229d4139c6fdb25e08cd1688e1fa482de2b5aff2975e2a89"
+   }
+  },
+  {
+   "id": "S16",
+   "claim": "correspondence",
+   "result": "PASS",
+   "expected": {
+    "intended": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "sqlspec": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    }
+   },
+   "observed": {
+    "sqlspec": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "postgres": {
+     "rows": [
+      [
+       "a"
+      ],
+      [
+       "a"
+      ],
+      [
+       "c"
+      ]
+     ]
+    }
+   },
+   "topic": "Text order",
+   "sql": "SELECT tag FROM r WHERE tag > 'B'",
+   "sqlspec_meets_intended": true,
+   "run": {
+    "exit": 0,
+    "wall_s": 49.7,
+    "cpu_s": 49.9,
+    "peak_group_rss_mib": 755,
+    "log": "logs/S16.log",
+    "log_sha256": "60d7d78a7aceaca3dfe02fe6c6f5627f0a000bf286f0a11dde88742a62ea2035"
+   }
+  },
+  {
+   "id": "U01",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "full_or_right_join",
+   "topic": "JOIN",
+   "sql": "SELECT r.k FROM r RIGHT JOIN s ON r.k = s.k",
+   "as_registered": true
+  },
+  {
+   "id": "U02",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "set_operation",
+   "topic": "Set operations",
+   "sql": "SELECT k FROM r UNION SELECT k FROM s",
+   "as_registered": true
+  },
+  {
+   "id": "U03",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "unsupported_syntax",
+   "topic": "Window functions",
+   "sql": "SELECT k, ROW_NUMBER() OVER (ORDER BY k) AS n FROM r",
+   "as_registered": true
+  },
+  {
+   "id": "U04",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "hidden_order_key",
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT k FROM r ORDER BY v LIMIT 1",
+   "as_registered": true
+  },
+  {
+   "id": "U05",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "unsupported_syntax",
+   "topic": "ORDER BY, LIMIT and ties",
+   "sql": "SELECT id FROM o FETCH FIRST 1 ROWS WITH TIES",
+   "as_registered": true
+  },
+  {
+   "id": "U06",
+   "claim": "correspondence",
+   "result": "UNSUPPORTED",
+   "expected": "refused by name",
+   "observed": "distinct_on",
+   "topic": "Duplicate rows",
+   "sql": "SELECT DISTINCT ON (k) k, v FROM r",
+   "as_registered": true
+  }
+ ]
+}
